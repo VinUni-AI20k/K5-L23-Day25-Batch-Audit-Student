@@ -53,7 +53,13 @@ Lỗi lẻ xuất hiện ở model nào cũng có. Ghi vào phiếu lỗi, đừ
    python check_setup.py
    ```
 
-2. **Bật CVAT và tải gói lô.** Dùng CVAT cài trên máy từ Day 12–13 (`http://localhost:8080`); lớp không có server chung. Máy không chạy được Docker thì ngồi cặp. Cả lớp dùng **một gói chung** gồm 6 lô: tải `d25-lots.enc` ở mục [Releases](../../releases/latest) của repo này về thư mục repo. Gói đã khoá, tải trước được nhưng **chưa mở được** cho tới khi coach công bố mật khẩu trên lớp.
+2. **Bật CVAT và tải gói lô.** Dùng CVAT cài trên máy từ Day 12–13 (`http://localhost:8080`); lớp không có server chung. Máy không chạy được Docker thì ngồi cặp. Cả lớp dùng **một gói chung** gồm 6 lô: tải `d25-lots.enc` (164 MB) từ [Release `d25-lots-v1`](https://github.com/VinUni-AI20k/K5-L23-Day25-Batch-Audit-Student/releases/tag/d25-lots-v1) của repo gốc (fork của nhóm không có file này) về thư mục repo, bằng trình duyệt hoặc lệnh:
+
+   ```sh
+   curl -L -o d25-lots.enc https://github.com/VinUni-AI20k/K5-L23-Day25-Batch-Audit-Student/releases/download/d25-lots-v1/d25-lots.enc
+   ```
+
+   Gói đã khoá: tải trước giờ lab được nhưng **chưa mở được** cho tới khi coach công bố mật khẩu trên lớp. Git bỏ qua `*.enc`, đừng commit file này.
 
 3. **Khi coach công bố mật khẩu: mở gói, tạo task.** Mở gói vào `data/` (Git bỏ qua thư mục này):
 
@@ -78,6 +84,9 @@ Lỗi lẻ xuất hiện ở model nào cũng có. Ghi vào phiếu lỗi, đừ
 - Mỗi box có 3 thuộc tính trong CVAT: `pp_id` (số định danh), `pp_score` (độ tin cậy của model) và `warn`. Có lô để trống `pp_score`, đó là bình thường.
 - Bài lab mặc định dùng CVAT và `cvat-sdk` 2.83. Nếu CVAT của bạn là bản 2.x mới hơn, chạy đúng lệnh cài SDK mà `check_setup.py` in ra.
 - CVAT 2.83 hiện 7 ảnh camera cạnh point cloud để xem đầu xe và vật bị che. Từ 2.84, CVAT chiếu được box lên ảnh nếu task có calibration (không bắt buộc).
+- `Sai mật khẩu, hoặc file tải về bị hỏng`: gõ lại mật khẩu đúng như coach đọc (phân biệt hoa thường). Vẫn lỗi thì tải lại file; file đủ là 163 952 712 byte.
+- `data đã có lo1 …`: gói đã được mở rồi. Muốn mở lại thì xoá hoặc đổi tên `data/lo<n>` trước.
+- `create` báo `Task đã có hộp`: task cùng tên đã có box từ lần chạy dở. Xoá task đó trên CVAT rồi chạy lại lệnh.
 - Tạo task bằng tay vẫn được: tab **Raw** ở phần nhãn dán `templates/cvat_labels.json`, tải `data/lo<n>/cvat.zip`, rồi `python scripts/prelabel.py push data/lo<n>/prelabel.json --host … --user … --task <id>`.
 - Máy chỉ giữ một phần dữ liệu thì thêm `--lots lo1 lo2` (đúng tên lô được giao) khi chạy `check_setup.py`.
 
