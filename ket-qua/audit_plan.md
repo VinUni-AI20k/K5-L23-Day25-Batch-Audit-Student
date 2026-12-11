@@ -1,4 +1,4 @@
-# Kế hoạch kiểm định · Nhóm <mã nhóm>
+# Kế hoạch kiểm định · Nhóm 03128
 
 Viết trước khi chạy script trên dữ liệu thật. Lúc viết, nhóm chỉ xem số box theo class (`check_setup.py --counts`):
 
@@ -13,7 +13,7 @@ Viết trước khi chạy script trên dữ liệu thật. Lúc viết, nhóm c
 
 Hệ quả cho kế hoạch: Car (82–142 box/lô) là class chính để so giữa các lô. Cyclist (30–69) đủ để đo hướng. Pedestrian chỉ 5–14 box/lô nên không đủ để kết luận lỗi cả lô một mình. Truck và Bus chỉ có ở lo2, không có lô đối chiếu.
 
-"Lô đối chiếu" của một lô là 5 lô còn lại; "trung vị đối chiếu" là trung vị của chỉ số đó trên 5 lô ấy (`other_lot_medians` trong `batch_report.json`).
+"Lô đối chiếu" của một lô là 5 lô còn lại; "trung vị đối chiếu" là trung vị của chỉ số đó trên 5 lô ấy. P1 cần xuất các giá trị đối chiếu (ví dụ `other_lot_medians`) trong `batch_report.json` để P2 kiểm lại được.
 
 ## 1. Giả thuyết (≥ 3, mỗi giả thuyết có cách bác bỏ)
 
@@ -72,4 +72,4 @@ Mỗi lần mở ghi một dòng `opened=Y` kèm mã vai trong `audit_log.csv` (
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
--
+- thay đổi 11:44 ngày 11/12/2026: điền mã nhóm 03128 và làm rõ `other_lot_medians` là số liệu P1 cần xuất để kiểm chứng đối chiếu; không đổi giả thuyết, ngưỡng hay ngân sách của bản nháp đã push.
