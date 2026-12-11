@@ -1,0 +1,37 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f29,p1,Cyclist,2,P2,Y,E7,nang,lot,Y,box lech ngang ~(+0.40;-0.35) m so voi cum diem LiDAR
+lo1,s01f59,p1,Cyclist,2,P2,Y,E7,nang,lot,Y,cung chieu lech ngang; xac nhan L-XY tren Cyclist
+lo1,s03f21,p1,Car,2,P2,Y,E7,nang,lot,Y,tam box Car lech ngang cung chieu; xac nhan L-XY toan lo
+lo1,s03f49,p3,Cyclist,2,P2,Y,E7,nang,lot,Y,cum diem nam lech mep box; do tham so dx=-0.40 dy=+0.35
+lo1,s04f15,p1,Car,3,P3,Y,OK,,lot,Y,xac minh sau sua lo1_fixed.json: cum diem khop tam box
+lo1,s05f39,p3,Cyclist,3,P3,Y,OK,,lot,Y,xac minh sau sua lo1_fixed.json: Cyclist khop cum diem
+lo2,s01f05,p2,Car,2,P2,Y,OK,,box,N,soi ngau nhien (T12-audit-lo2): box Car khop cum diem va mat dat
+lo2,s01f44,p2,Cyclist,2,P2,Y,OK,,box,N,soi ngau nhien: Cyclist dung vi tri va huong
+lo2,s02f22,p2,Car,2,P2,Y,OK,,box,N,soi ngau nhien: kich thuoc va cao do Car binh thuong
+lo2,s03f33,p6,Cyclist,2,P2,Y,OK,,box,N,soi ngau nhien: khong co loi lap; ket luan L-NONE
+lo2,s04f12,p2,Car,3,P3,Y,OK,,box,N,xac minh Vong 3 (khac mau Vong 2): Car khop LiDAR
+lo2,s05f28,p3,Cyclist,3,P3,Y,OK,,box,N,xac minh Vong 3: Cyclist on dinh; xac nhan L-NONE
+lo3,s03f14,p17,Cyclist,2,P3,Y,E1,nang,lot,Y,pp_id=101 yaw 192.7 deg nguoc 177.1 deg so voi Car p4 cung lan
+lo3,s03f14,p25,Cyclist,2,P3,Y,E1,nang,lot,Y,pp_id=787 yaw 187.0 deg nguoc 177.3 deg so voi Car p4; cung loi L-YAW
+lo3,s03f45,p3,Cyclist,2,P3,Y,E1,nang,lot,Y,pp_id=957 yaw 182.8 deg nguoc 175.7 deg so voi Car p39 o frame khac
+lo3,s01f33,p6,Cyclist,2,P3,Y,E1,nang,lot,Y,pp_id=882 yaw 166.0 deg nguoc 165.0 deg so voi Car p31; chot dyaw=3.14159
+lo3,s05f12,p4,Cyclist,3,P1,Y,OK,,lot,Y,xac minh sau sua lo3_fixed.json: dau xe Cyclist quay dung luong xe
+lo3,s05f24,p26,Cyclist,3,P1,Y,OK,,lot,Y,xac minh sau sua lo3_fixed.json: het nguoc huong so voi Car p18
+lo4,s05f09,p1,Car,2,P3,Y,E3,nang,lot,Y,pp_id=949 kich thuoc 2.43x1.46x1.25 m nho hon cum diem va Bang 4.3
+lo4,s03f52,p21,Car,2,P3,Y,E3,nang,lot,Y,pp_id=1 kich thuoc 3.19x1.34x1.28 m nho hon cum diem; day sat dat
+lo4,s04f27,p9,Car,2,P3,Y,E3,nang,lot,Y,pp_id=416 kich thuoc 3.10x1.36x1.20 m; xac nhan thu nho deu 3 chieu ~0.85x
+lo4,s02f06,p1,Car,2,P3,Y,E3,nang,lot,Y,pp_id=588 kich thuoc 3.09x1.36x1.29 m; chot scale=1.1765 keep-base
+lo4,s02f27,p3,Car,3,P1,Y,OK,,lot,Y,xac minh sau sua lo4_fixed.json: box Car bao tron cum diem; day sat dat
+lo4,s04f07,p1,Car,3,P1,Y,OK,,lot,Y,xac minh sau sua lo4_fixed.json: kich thuoc dat Bang 4.3
+lo5,s02f33,p18,Pedestrian,2,P1,Y,OK,,box,N,kiem tra canh bao Ped: nguoi dung tren via he/bac cao; cum diem nam trong box
+lo5,s05f19,p7,Pedestrian,2,P1,Y,OK,,box,N,cum diem Ped khop box; lech ground_z do dia hinh khong phai L-Z
+lo5,s01f18,p21,Pedestrian,2,P1,Y,OK,,box,N,122 diem trong box; xac nhan khong co loi ca lo
+lo5,s02f33,p2,Car,2,P1,Y,E6,chinh,box,N,box ma score=0.22 chi co 1 diem; ghi phieu loi model TK-4 (loi le)
+lo5,s04f13,p2,Car,3,P2,Y,OK,,box,N,xac minh Vong 3: Car khop LiDAR va mat dat; giu L-NONE
+lo5,s04f58,p2,Cyclist,3,P2,Y,OK,,box,N,xac minh Vong 3: Cyclist dung vi tri va huong; giu L-NONE
+lo6,s02f34,p24,Car,2,P1,Y,E2,nang,lot,Y,day box Car lo lung ~0.5 m tren mat duong; xac nhan L-Z
+lo6,s03f57,p39,Car,2,P1,Y,E2,nang,lot,Y,cung loi lo lung ~0.45-0.5 m o frame khac
+lo6,s05f41,p3,Cyclist,2,P1,Y,E2,nang,lot,Y,day Cyclist lo lung ~0.5 m; xac nhan L-Z toan lo
+lo6,s01f43,p2,Car,2,P1,Y,E2,nang,lot,Y,xac nhan tham so ha dz=-0.45 m cho toan bo class
+lo6,s01f56,p3,Car,3,P2,Y,OK,,lot,Y,xac minh sau sua lo6_fixed.json: day Car cham mat dat
+lo6,s04f47,p1,Car,3,P2,Y,OK,,lot,Y,xac minh sau sua lo6_fixed.json: cao do khop cum diem

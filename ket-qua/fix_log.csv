@@ -1,0 +1,5 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,lot,all,dx/dy,-0.40/+0.35,P2 sua L-XY toan lo (Cyclist |xy|=0.321 m; dich -0.40/+0.35 tang diem trong box 1.42-3.30x),220,Cyclist |xy|=0.321 m; pts=30406; E6=18,Cyclist |xy|=0.02 m; pts=45734; E6=5,P3: s04f15/p1; s05f39/p3
+lo3,class,Cyclist,dyaw,3.14159,P3 sua L-YAW Cyclist quay nguoc 180 deg (8/9 cap song song cung phia >150 deg),38,opp_parallel=8/9 (88.9%); r<=8m >135deg=7/17 (41.2%),opp_parallel=1/9 (11.1%); r<=8m >135deg=3/17 (17.6%),P1: s05f12/p4; s05f24/p26
+lo4,class,Car,scale_l/w/h + keep_base,1.1765,P3 sua L-SIZE Car thu nho ~0.85x (135/135 ngoai Bang 4.3); day da sat dat nen giu keep-base,135,in_4_3=0/135 (0.0%); E3=48; med_lwh=3.54x1.49x1.27; pts=17763,in_4_3=87/135 (64.4%); E3=1; med_lwh=4.16x1.75x1.50; pts=40984,P1: s02f27/p3; s04f07/p1
+lo6,lot,all,dz,-0.45,P1 sua L-Z toan lo lo lung ~+0.45 m tren mat dat (Car med_dz=+0.518 m; Cyclist +0.555 m),192,Car med_dz=+0.518 m (E2=80/117); Cyc +0.555 m; pts=41900,Car med_dz=+0.068 m (E2=35/117); Cyc +0.105 m; pts=45884,P2: s01f56/p3; s04f47/p1
