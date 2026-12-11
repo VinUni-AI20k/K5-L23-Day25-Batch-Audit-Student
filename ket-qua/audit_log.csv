@@ -1,12 +1,20 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo6,s01f43,p1,Pedestrian,2,P1,Y,E3,chinh,box,Y,pp_id 578; box_id cuối p1; kích thước lệch 30%; chỉnh yaw 12°
+lo6,s01f43,p22,Cyclist,2,P1,Y,E1,nang,box,Y,"pp_id 12; box_id cuối p12; xoay 174°; hạ đáy -0,59 m"
+lo6,s01f43,p24,Car,2,P1,Y,E1,nang,box,Y,"pp_id 888; box_id cuối p14; xoay 175°; hạ đáy -0,58 m; kích thước lệch 22%; dời tâm 0.34 m"
+lo6,s01f43,p32,Cyclist,2,P1,Y,E1,nang,box,Y,pp_id 695; box_id cuối p16; xoay 178°
+lo6,s01f56,p16,Car,2,P1,Y,E7,nang,box,Y,pp_id 572; box_id cuối p4; dời tâm 1.4 m sang đúng vật; xoay 177°
+lo6,s01f56,p35,Car,2,P1,Y,E7,nang,box,Y,pp_id 163; box_id cuối p12; dời tâm 1.1 m sang đúng vật; xoay 178°
+lo6,s04f47,p7,Car,2,P1,Y,E7,nang,box,Y,pp_id 37; box_id cuối p5; dời tâm 2.8 m sang đúng vật; kích thước lệch 21%
+lo4,s02f27,p9,Car,2,P4,Y,E3,nang,lot,Y,"pp_id 324; d=11,7 m, 376 điểm; kích thước gốc 3,54×1,49×1,26 m nhỏ hơn cụm điểm và Bảng 4.3; sau sửa ×1,15 đạt 4,07×1,72×1,45 m"
+lo4,s03f52,p42,Car,2,P4,Y,E3,nang,lot,Y,"pp_id 526; d=14,9 m, 193 điểm, score 0,955; kích thước gốc 3,41×1,54×1,31 m nhỏ hơn thân SUV trắng; sau sửa ×1,15 đạt 3,92×1,77×1,51 m"
+lo4,s05f09,p19,Car,2,P4,Y,E3,nang,lot,Y,"pp_id 278; d=18,5 m, 207 điểm; kích thước gốc 3,60×1,53×1,35 m nhỏ hơn MPV trắng và Bảng 4.3; sau sửa ×1,15 đạt 4,14×1,76×1,55 m"
+lo4,s04f07,p6,Car,3,P5,Y,E3,nhe,box,N,"pp_id 156; xác minh sau sửa ×1,15: hộp 4,67×1,82 m to hơn xe (cụm điểm ~4,42×1,63 m)"
+lo4,s05f09,p1,Car,3,P5,Y,E3,chinh,box,N,"pp_id 949; ô tô thật bị che một phần; hộp 2,80×1,68×1,44 m vẫn ngoài Bảng 4.3 sau sửa"
 lo3,s01f33,p23,Cyclist,2,P3,Y,E1,chinh,box,N,"mo tren CVAT #47 (id 23), nguoi giu lo phong to va xem huong: box nguoc huong (script: lech 154 do so voi Car gan nhat, 126 diem trong box, 19 m); chua sua vi la loi le"
 lo3,s03f45,p3,Cyclist,2,P3,Y,E6,nang,box,N,"mo tren CVAT #47: nguoi giu lo xem thay la box nhieu (cum diem nhieu, khong phai xe dap); script: 74 diem trong box o 23 m, lech huong 176 do; chua xoa"
 lo3,s03f14,p25,Cyclist,2,P3,Y,OK,,,N,"mo tren CVAT #47: nguoi giu lo xem thay huong dung (script: lech 177 do so voi Car gan nhat, 75 diem, 27 m); canh bao huong cua script la nham"
 lo3,s01f33,p8,Car,2,P3,Y,E6,nang,box,N,"mo tren CVAT #47 (id 8): box nam sat tam xe thu (1,2 m tu goc LiDAR, 237 diem phang), anh cam05 thay nap ca-po xe thu; khong phai xe that; chua xoa"
 lo3,s03f45,p18,Car,2,P3,Y,E6,nang,box,N,"mo tren CVAT #47 (id 75): khung Top/Side/Front trong, 3 diem trong box o 33 m, score 0,90; box ma; chua xoa"
-lo4,s04f07,p6,Car,3,P5,Y,E3,nhe,box,N,"pp_id 156; xác minh sau sửa ×1,15: hộp 4,67×1,82 m to hơn xe (cụm điểm ~4,42×1,63 m)"
-lo4,s05f09,p1,Car,3,P5,Y,E3,chinh,box,N,"pp_id 949; ô tô thật bị che một phần; hộp 2,80×1,68×1,44 m vẫn ngoài Bảng 4.3 sau sửa"
-lo6,<frame>,<box_id>,Car,2,P1,Y,E2,chinh,lo6,Y,Shape 9 bay cao hon mat dat ~0.5m (xac nhan L-Z)
-lo6,<frame>,<box_id>,Car,2,P1,Y,E2,chinh,lo6,Y,Shape 10 bay cao hon mat dat ~0.5m (xac nhan L-Z)
-lo6,<frame>,<box_id>,Car,2,P1,Y,E6,nang,le,N,Shape 13 box ma khoanh vao khoang khong
-lo6,<frame>,<box_id>,Car,2,P1,Y,E6,nang,le,N,Shape 28 box ma khoanh nham bui co
+lo3,s05f12,p31,Car,3,P4,Y,OK,,,N,"pp_id 965; d=16,1 m, 597 điểm, score 0,967; xác minh V3: xe điện mini vàng thật khớp cụm điểm (3,73×1,68×1,56 m) không co cả lô -> giữ L-NONE không sửa"
+lo3,s04f59,p2,Car,3,P4,Y,E6,nang,box,N,"pp_id 102; d=0,6 m, 533 điểm trên nóc xe thu; xác minh mục P3 nghi ngờ: đúng là box ma tại vị trí xe thu (lỗi model lẻ), giữ L-NONE"

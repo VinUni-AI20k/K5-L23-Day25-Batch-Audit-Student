@@ -1,0 +1,53 @@
+{
+  "group": "XBach",
+  "lots": {
+    "lo1": {
+      "flag": false,
+      "type": "L-NONE",
+      "final_file": "",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "evidence": "Không xác nhận lỗi hình học cả lô (Car đáy−đất +0,068 m, p9/p40 khớp cụm điểm không lệch L-XY); nhưng QC 10/220 box phát hiện 8/10 (80,0%) box ma E6 nặng do model sinh trên bụi cây, tán cây và xe thu (s01f29 p18)."
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "final_file": "",
+      "verdict": "Release",
+      "root_cause": "",
+      "evidence": "Nhãn thủ công (không có pp_id), 5 class đạt Bảng 4.3 (trừ Cyclist hơi thấp 1,48 m và Car rộng nhẹ trong ±15%); QC 9/155 box đạt 8/9 OK, chỉ 1/9 E6 nặng (s04f12 p12 hàng rào tôn, 11,1% <= 30%)."
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "final_file": "",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "evidence": "Đáy−đất Car +0,049 m, Cyclist +0,065 m, Ped +0,005 m và mở 7 box V2/V3 (P3 5 + P4 2) xác nhận không lỗi hình học cả lô (s05f12 p31 xe mini thật OK, s04f59 p2 box ma tại xe thu E6); nhưng QC 10/183 box có 7/10 (70,0%) box ma E6 nặng từ prelabel model."
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "final_file": "lo4_fixed.json",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "evidence": "Car trước sửa co ~18% (0/135 Bảng 4.3, trung vị 3,54×1,49×1,27 m); fix_lot.py ×1,15 --keep-base đưa Car về 4,07×1,71×1,47 m (61/135 Bảng 4.3, 134/135 nới ±15%) và cả 3/3 Car thật + 2/2 Cyclist thật trong QC đều OK; tuy nhiên QC 11/170 box còn 6/11 (54,5%) box ma E6 nặng chưa lọc từ prelabel model."
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "final_file": "",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "evidence": "Không có lỗi cả lô ở vòng 1–2 (Car đáy−đất +0,143 m, trung vị 4,12×1,74×1,50 m); tuy nhiên QC 12/182 box ghi nhận 4/12 (33,3% > 30%) box ma E6 nặng và 2/12 (16,7%) box ngược/lệch hướng E1 nặng (s04f13 p17, s04f58 p9) từ model prelabel."
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "final_file": "lo6_fixed.json",
+      "verdict": "Rework",
+      "root_cause": "quy trình",
+      "evidence": "Trước sửa nổi L-Z cả 3 class (Car đáy−đất +0,518 m, Cyclist +0,555 m, Ped +0,873 m). Bản sửa tay CVAT (192 → 82 box) chỉ hạ ~30 box nên batch_report_sau_sua.json vẫn dính L-Z (Car +0,351 m); QC 8/82 box ghi nhận 4/8 (50,0%) E2 nặng nổi +0,43…+0,81 m và 1/8 E6 nặng sót xóa (s04f47 p8, 2 điểm)."
+    }
+  }
+}
