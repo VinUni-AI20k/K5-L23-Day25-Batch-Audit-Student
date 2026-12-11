@@ -1,1 +1,2 @@
 lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo6,all,Car+Cyclist+Pedestrian,dz,-0.53,L-Z bay cao hon mat dat ~0.52-0.56m tren ca 3 class,192,base_ground=+0.518/+0.555,base_ground=-0.012/+0.025,chua (cho Vong 3)
