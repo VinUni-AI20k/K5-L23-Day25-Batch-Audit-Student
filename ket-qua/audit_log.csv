@@ -1,0 +1,6 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo3,s01f33,p23,Cyclist,1,P3,Y,E1,chinh,box,N,"mo tren CVAT #47 (id 23), nguoi giu lo phong to va xem huong: box nguoc huong (script: lech 154 do so voi Car gan nhat, 126 diem trong box, 19 m); chua sua vi la loi le"
+lo3,s03f45,p3,Cyclist,1,P3,Y,E6,chinh,box,N,"mo tren CVAT #47: nguoi giu lo xem thay la box nhieu (cum diem nhieu, khong phai xe dap); script: 74 diem trong box o 23 m, lech huong 176 do; chua xoa"
+lo3,s03f14,p25,Cyclist,1,P3,Y,OK,,,N,"mo tren CVAT #47: nguoi giu lo xem thay huong dung (script: lech 177 do so voi Car gan nhat, 75 diem, 27 m); canh bao huong cua script la nham"
+lo3,s01f33,p8,Car,1,P3,Y,E6,nang,box,N,"mo tren CVAT #47 (id 8): box nam sat tam xe thu (1,2 m tu goc LiDAR, 237 diem phang), anh cam05 thay nap ca-po xe thu; khong phai xe that; chua xoa"
+lo3,s03f45,p18,Car,1,P3,Y,E6,nang,box,N,"mo tren CVAT #47 (id 75): khung Top/Side/Front trong, 3 diem trong box o 33 m, score 0,90; box ma; chua xoa"
