@@ -1,0 +1,75 @@
+# Kế hoạch kiểm định · Nhóm <mã nhóm>
+
+Viết trước khi chạy script trên dữ liệu thật. Lúc viết, nhóm chỉ xem số box theo class (`check_setup.py --counts`):
+
+| Lô | Frame | Car | Cyclist | Pedestrian | Truck | Bus |
+|---|---:|---:|---:|---:|---:|---:|
+| lo1 | 6 | 142 | 69 | 9 | 0 | 0 |
+| lo2 | 6 | 82 | 34 | 14 | 11 | 4 |
+| lo3 | 6 | 138 | 38 | 7 | 0 | 0 |
+| lo4 | 6 | 135 | 30 | 5 | 0 | 0 |
+| lo5 | 6 | 123 | 49 | 10 | 0 | 0 |
+| lo6 | 6 | 128 | 59 | 5 | 0 | 0 |
+
+Hệ quả cho kế hoạch: Car (82–142 box/lô) là class chính để so giữa các lô. Cyclist (30–69) đủ để đo hướng. Pedestrian chỉ 5–14 box/lô nên không đủ để kết luận lỗi cả lô một mình. Truck và Bus chỉ có ở lo2, không có lô đối chiếu.
+
+"Lô đối chiếu" của một lô là 5 lô còn lại; "trung vị đối chiếu" là trung vị của chỉ số đó trên 5 lô ấy (`other_lot_medians` trong `batch_report.json`).
+
+## 1. Giả thuyết (≥ 3, mỗi giả thuyết có cách bác bỏ)
+
+- **H1 · L-Z:** có ít nhất một lô mà Car bị nâng hoặc hạ cả class, vì lỗi độ cao là lỗi cả lô dễ xảy ra nhất khi model hoặc calib lệch trục z. Chấp nhận nếu trong lô đó trung vị (đáy box − mặt đất quanh box) của Car lệch quá 0,25 m **và** trung vị đáy Car lệch quá 0,20 m so với trung vị đối chiếu. **Bác bỏ** nếu ở cả 6 lô, |trung vị đáy Car − mặt đất| ≤ 0,15 m và lệch so với trung vị đối chiếu ≤ 0,10 m.
+- **H2 · L-SIZE:** có ít nhất một lô mà kích thước Car bị co hoặc giãn theo một hệ số chung. Chấp nhận nếu trung vị dài, rộng hoặc cao của Car lệch quá 8 % so với trung vị đối chiếu, hoặc nằm ngoài Bảng 4.3. **Bác bỏ** nếu ở cả 6 lô, mọi trung vị dài/rộng/cao của Car lệch ≤ 5 % so với trung vị đối chiếu và tỉ lệ box Car trong Bảng 4.3 chênh ≤ 0,10 so với trung vị đối chiếu.
+- **H3 · L-XY:** có ít nhất một lô mà box bị dịch ngang theo cùng một hướng. Chấp nhận nếu véc-tơ trung vị (tâm điểm LiDAR trong box − tâm box) của Car dài quá 0,30 m, trong khi ở các lô đối chiếu ≤ 0,15 m. **Bác bỏ** nếu ở cả 6 lô véc-tơ này ≤ 0,15 m.
+- **H4 · L-YAW:** có ít nhất một lô mà hướng bị quay ngược trên cả class. Chấp nhận nếu tỉ lệ Cyclist lệch yaw > 135° so với Car gần nhất trong 8 m đạt ≥ 0,30 (trên ≥ 5 Cyclist có Car gần), trong khi trung vị đối chiếu ≤ 0,15, **và** ít nhất 2 box được xác nhận ngược hướng trên ảnh camera. **Bác bỏ** nếu cả 6 lô có tỉ lệ ≤ 0,15, hoặc camera cho thấy Cyclist đó đi ngược chiều thật.
+- **H5 · Lỗi của model, không phải của lô:** nếu một chỉ số lệch như nhau ở cả 6 lô (ví dụ cả 6 lô có đáy Car cao hơn mặt đất cùng khoảng), đó là điểm yếu của model, ghi vào `model_defect_report.md`, không gắn lỗi cả lô cho riêng lô nào. **Bác bỏ** nếu độ lệch chỉ xuất hiện ở 1–2 lô và các lô còn lại nằm trong ngưỡng.
+
+## 2. Thống kê sẽ tính (script)
+
+| Chỉ số | Theo class | So với | Ngưỡng cảnh báo |
+|---|---|---|---|
+| Trung vị đáy box (z − h/2) | Car, Cyclist, Pedestrian, Truck, Bus | Đáy tham chiếu trong README và trung vị đối chiếu | Lệch tham chiếu > 0,25 m, hoặc lệch đối chiếu > 0,20 m |
+| Trung vị (đáy box − mặt đất quanh box, `ctx.ground_z`) | như trên | 0 m | \|lệch\| > 0,25 m |
+| Trung vị dài, rộng, cao | như trên | Bảng 4.3 và trung vị đối chiếu | Ngoài Bảng 4.3, hoặc lệch đối chiếu > 8 % |
+| Tỉ lệ box nằm trong Bảng 4.3 | như trên | Trung vị đối chiếu | Thấp hơn đối chiếu > 0,20 |
+| Véc-tơ trung vị (tâm điểm LiDAR trong box − tâm box) | Car, Cyclist | 0 m và lô đối chiếu | Dài > 0,30 m |
+| Tỉ lệ Cyclist lệch yaw > 135° so với Car gần nhất trong 8 m | Cyclist | Trung vị đối chiếu | ≥ 0,30 |
+| Tỉ lệ box có cờ E2, E3, E6 | Mọi class | Trung vị đối chiếu | Gấp ≥ 2 lần đối chiếu (chỉ để chọn box mở, không tự kết luận) |
+
+Điều kiện chung: chỉ xét box trong bán kính ngang 50 m; một class cần **≥ 5 box** (với chỉ số mặt đất và điểm LiDAR: ≥ 5 box đo được) mới được dùng để cảnh báo. Truck và Bus ở lo2 không có lô đối chiếu, chỉ so với Bảng 4.3 và mặt đất, và không đủ một mình để kết luận lỗi cả lô.
+
+Ngưỡng được soạn với trợ giúp của AI (chỉ đưa số đếm box và tài liệu của lab, không đưa dữ liệu VF). Nhóm kiểm lại bằng bộ kiểm thử trên dữ liệu mô phỏng trong `tests/` và bằng so sánh giữa 6 lô ở T3; ngưỡng nào đổi sẽ ghi ở mục 5.
+
+## 3. Ngân sách 40 lần mở box
+
+| Batch | T1 đã mở | Vòng 2 | Vòng 3 | Dự phòng | Tổng |
+|---|---:|---:|---:|---:|---:|
+| lo1 | 0 | 4 | 2 | 0 | 6 |
+| lo2 | 0 | 4 | 2 | 1 | 7 |
+| lo3 | 0 | 4 | 2 | 0 | 6 |
+| lo4 | 0 | 4 | 2 | 0 | 6 |
+| lo5 | 0 | 4 | 2 | 0 | 6 |
+| lo6 | 0 | 4 | 2 | 0 | 6 |
+| Chung (chưa gán) | 0 | 0 | 0 | 3 | 3 |
+| **Cộng** | **0** | **24** | **12** | **4** | **40** |
+
+T1 dùng frame Day 24, không mở box của 6 lô hôm nay. Vòng 1 chỉ đọc báo cáo script, không mở box. lo2 được thêm 1 lượt dự phòng vì có Truck và Bus không có lô đối chiếu.
+
+Cách rút box ở vòng 2, mỗi lô 4 lượt:
+- **Lô có cảnh báo lỗi cả lô:** 1 box có độ lệch lớn nhất theo chỉ số bị cảnh báo, rồi tối đa 3 box khác cùng class ở frame khác để xác nhận (tổng ≤ 4). Xem view bên; với L-YAW xem ảnh camera.
+- **Lô không có cảnh báo:** 2 box có cờ E2/E3/E6 nặng nhất trong `flags.csv` + 2 box Car ngẫu nhiên, seed là mã nhóm, để tránh bỏ sót.
+
+Vòng 3, mỗi lô 2 lượt: sau khi sửa, mở 2 box **khác** các box đã mở ở vòng 2 để xác minh. Lô không sửa thì 2 lượt này chuyển vào dự phòng chung.
+
+Mỗi lần mở ghi một dòng `opened=Y` kèm mã vai trong `audit_log.csv` (P3 giữ sổ). Trước khi dùng dự phòng, báo P3 để cập nhật số lượt còn lại.
+
+## 4. Khi nào dừng, khi nào kết luận
+
+- **Script cảnh báo một lô:** mở tối đa 4 box (1 + 3 xác nhận), xem view bên và camera để xác nhận trước khi sửa cả lô. Nếu ≥ 3/4 box cho thấy cùng một lỗi theo cùng hướng thì sửa cả lô bằng `fix_lot.py`, với tham số là độ lệch trung vị đo được (không phải số đo trên một box).
+- **Coi lô không có lỗi cả lô** khi không có quy tắc cả lô nào cảnh báo, mọi chỉ số nằm trong ngưỡng ở mục 2 so với trung vị đối chiếu, và 4 box mở ở vòng 2 không cho thấy cùng một lỗi lặp lại. Lỗi lẻ (E5, E6, vài box sai) ghi vào phiếu lỗi, không làm lô thành lỗi cả lô.
+- **Kết luận là lỗi cả lô** khi đồng thời: (a) script cảnh báo trên một class có ≥ 5 box; (b) độ lệch rõ hơn hẳn 5 lô đối chiếu theo ngưỡng ở mục 2; (c) ≥ 3 trong các box đã mở cho thấy cùng lỗi (với L-YAW: ≥ 2 box xác nhận bằng camera). Thiếu (c) vì hết lượt hoặc bằng chứng mơ hồ thì chọn **Hold** và ghi nguyên nhân gốc.
+- **Giữ hay hoàn tác phép sửa:** chạy lại `batch_checks.py --fixed ket-qua`. Giữ phép sửa nếu chỉ số bị cảnh báo về trong ngưỡng và 2 box xác minh ở vòng 3 đúng. Hoàn tác nếu chỉ số xấu đi, hoặc box xác minh bị kéo lệch.
+- **Dừng mở box** khi lô đã đạt một trong hai kết luận trên, hoặc khi dùng hết lượt của lô; chỉ dùng dự phòng chung cho lô đang có cảnh báo chưa xác nhận xong.
+
+## 5. Thay đổi sau khóa (ghi giờ và lý do)
+
+-
