@@ -14,7 +14,7 @@ Chưa soi/sửa/xác minh T4, chưa có cảnh báo đã xác nhận hoặc quy�
 
 | Phần | Kết luận hiện có | Bằng chứng | Việc tiếp theo |
 |---|---|---|---|
-| T2 · kế hoạch audit | Đã viết, kiểm tra và push nhánh quang | audit_plan.md; checkpoint plan đạt | Tạo PR để P1 tiếp nhận vào main |
+| T2 · kế hoạch audit | Đã viết, kiểm tra và push nhánh quang | audit_plan.md; checkpoint plan đạt | PR #1 đã có, chờ P1 review/merge để chạy T3 |
 | Vòng 1 · lo3 | Chưa phân tích | Chưa nhận batch_report từ P1 | Đọc evidence/n/class và so lô đối chiếu |
 | Vòng 2 · lo1, lo2 | Chưa soi/sửa | 0 lượt mở trong phiên chuẩn bị | Soi theo kế hoạch, ghi audit/fix cùng P3 |
 | Vòng 3 · lo6 | Chưa xác minh | Chưa có bản cuối từ P1 | Kiểm mẫu độc lập sau sửa |

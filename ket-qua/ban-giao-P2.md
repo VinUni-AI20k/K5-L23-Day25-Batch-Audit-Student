@@ -14,7 +14,7 @@ Nguồn: https://nhom-1-day-25-batch-audit.kh-ng-gian-l-0136.chatgpt.site/ (bả
 
 Đã kiểm đủ sáu lô, 36 frame và 1.092 box. Trước kế hoạch chỉ đọc danh sách frame/số lượng theo class; không chạy phân tích sâu Day25. Checkpoint plan và công cụ setup/counts đạt. Vòng 3 được dành 2 box mới để xác minh; mở lại box cũ phải tính thêm lượt và dùng dự phòng.
 
-T2 đã push lên nhánh `quang`, commit `431bf8eeaa26ecb643480a746fd7e3bac2505a6c`. Nhánh main được bảo vệ, cần tạo PR để P1 tiếp nhận/merge: https://github.com/dt2576/K5-L23-Day25-NguyenTanDung-2A202603031-Batch-Audit-Student/pull/new/quang. Chưa có PR được tạo từ phiên hỗ trợ; không ghi nhận đã merge.
+T2 đã push lên nhánh `quang`, commit `431bf8eeaa26ecb643480a746fd7e3bac2505a6c`. Nhánh main được bảo vệ. Đã kiểm tra PR #1 từ `quang` vào `main`: https://github.com/dt2576/K5-L23-Day25-NguyenTanDung-2A202603031-Batch-Audit-Student/pull/1. Bản chốt T2 khớp bảng thống kê P1 cung cấp, giữ nguyên ngưỡng và tổng 40 lượt; P1 review/merge để triển khai T3. Chưa ghi nhận PR đã merge.
 
 P1 nhận kế hoạch và gửi lại `batch_report.json`, `flags.csv`, `script_note.md` sau khi chạy đủ sáu lô. Hiện chưa có các đầu ra T3 này ở máy hoặc origin/main khi kiểm tra. Chưa tạo kết luận lỗi thay cho báo cáo đó.
 

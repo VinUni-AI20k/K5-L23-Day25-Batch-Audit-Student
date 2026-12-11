@@ -6,14 +6,17 @@ Người lập: P2. Phân công theo bảng nhóm Day25: P1 điều phối/scrip
 
 Chỉ đọc danh sách frame và đếm nhãn; chưa tính kích thước, tọa độ, yaw, score hoặc xem ảnh/point cloud. Đã kiểm cấu trúc đủ sáu lô. Mỗi lô có 6 frame, tổng 36 frame và 1.092 box (chưa lọc bán kính).
 
-| Lô | Car | Cyclist | Pedestrian | Truck | Bus | Tổng |
+| Lô | Car | Cyclist | Pedestrian | Bus | Truck | Tổng |
 |---|---:|---:|---:|---:|---:|---:|
 | lo1 | 142 | 69 | 9 | 0 | 0 | 220 |
-| lo2 | 82 | 34 | 14 | 11 | 4 | 145 |
+| lo2 | 82 | 34 | 14 | 4 | 11 | 145 |
 | lo3 | 138 | 38 | 7 | 0 | 0 | 183 |
 | lo4 | 135 | 30 | 5 | 0 | 0 | 170 |
 | lo5 | 123 | 49 | 10 | 0 | 0 | 182 |
 | lo6 | 128 | 59 | 5 | 0 | 0 | 192 |
+| **Tổng** | **748** | **279** | **50** | **4** | **11** | **1092** |
+
+Số liệu đã đối chiếu khớp bảng P1 cung cấp. Số đếm chưa chứng minh lô nào hỏng; ưu tiên đánh giá định lượng Car/Cyclist do đủ số lượng, các class hiếm vẫn phải ghi nhận khi kiểm mẫu.
 
 ## 2. Giả thuyết và cách bác bỏ
 
@@ -26,7 +29,7 @@ Không chỉ định trước lô hỏng từ số lượng box. Các giả thuy
 
 ## 3. Chỉ số và đối chiếu
 
-| Chỉ số theo lô/class | Đối chiếu | Ngưỡng đề xuất |
+| Chỉ số theo lô/class | Đối chiếu | Ngưỡng kế hoạch |
 |---|---|---|
 | Trung vị z−h/2, sai lệch nền, tỷ lệ sai cùng dấu | REF_BASE trong README, nền quanh box, các lô khác cùng class | H1 |
 | Trung vị L/W/H, tỷ lệ ngoài Bảng 4.3 | Bảng 4.3 và trung vị các lô khác | H2 |
@@ -77,4 +80,6 @@ P1 đối chiếu công thức/ngưỡng với README và thử ca có/không l�
 
 Theo bảng nhóm đã cập nhật ngày 11/12/2026: https://nhom-1-day-25-batch-audit.kh-ng-gian-l-0136.chatgpt.site/. T1 chuyển sang P5; P2 lập và push T2. Sau khi có báo cáo đủ sáu lô từ P1 mới bắt đầu chọn box T4.
 
-Chưa có. Mọi thay đổi sau push kế hoạch phải thêm thời gian thực, nội dung và lý do; giữ bản kế hoạch gốc trong Git.
+- Bổ sung 11/12/2026 12:30 +0700: đối chiếu thống kê với P1, thống nhất thứ tự cột Bus/Truck và thêm tổng theo class. Giữ nguyên H1–H4, ngưỡng và ngân sách 40 lượt của bản đã push. Chỉ cập nhật trình bày/số tổng để bàn giao T3; chưa phân tích sâu Day25. Bản gốc được giữ trong commit `431bf8e`.
+
+Mọi thay đổi tiếp theo phải thêm thời gian thực, nội dung và lý do; giữ bản kế hoạch gốc trong Git.
