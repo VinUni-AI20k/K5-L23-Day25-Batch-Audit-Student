@@ -1,0 +1,83 @@
+{
+  "group": "T12",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "all",
+      "fix": {
+        "dx": -0.4,
+        "dy": 0.35
+      },
+      "evidence": "Cyclist |xy|=0.321 m (dx=-0.213, dy=+0.240); dich (-0.40, +0.35) tang diem trong box 30406->45734, E6 18->5; P2 soi 4 box Vong 2, P3 xac minh 2 box Vong 3",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 6,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Khong chi so nao vuot nguong (Car med_dz=+0.079 m, Cyclist +0.116 m, grid_best=(0,0)); P2 soi 4 box, P3 xac minh 2 box: 0 loi chinh",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 6,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.14159
+      },
+      "evidence": "Cyclist nguoc 180 deg: cap song song cung phia >150 deg 8/9 (88.9%)->1/9 (11.1%), r<=8m >135 deg 7/17 (41.2%)->3/17 (17.6%); P3 soi 4 box Vong 2, P1 xac minh 2 box Vong 3",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 6,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.1765,
+        "scale_w": 1.1765,
+        "scale_h": 1.1765,
+        "keep_base": true
+      },
+      "evidence": "135/135 Car ngoai Bang 4.3, med_lwh=(3.54,1.49,1.27) (~0.85x); sau scale 1.1765 + keep-base dat 87/135 (64.4%), E3 48->1, pts 17763->40984; P3 soi 4 box, P1 xac minh 2 box",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 6,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Car med_dz=+0.143 m, Cyclist +0.026 m, grid_best=(0,0); Ped n=10 phan tan -0.455..+1.065 m do dia hinh/via he; P1 soi 4 box (1 E6 le ghi TK-4), P2 xac minh 2 box",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 6,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "all",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "Toan lo lo lung ~+0.45 m: Car med_dz +0.518->+0.068 m (E2 80->35), Cyclist +0.555->+0.105 m, pts dat 45884; P1 soi 4 box Vong 2, P2 xac minh 2 box Vong 3",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 6,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}
