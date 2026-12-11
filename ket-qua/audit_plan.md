@@ -1,0 +1,85 @@
+# Kế hoạch kiểm định · Nhóm 01
+
+Người lập: P2. Phân công theo bảng nhóm Day25: P1 điều phối/script; P2 lập kế hoạch/theo dõi tiêu chí audit; P3 nhật ký/lỗi model; P4 QC; P5 đo công sửa T1/điều phối vòng/báo cáo. Đây là kế hoạch trước phân tích sâu, chưa phải kết luận lỗi. P2 chịu trách nhiệm push kế hoạch trước 15:00 theo giờ Coach và báo P1 để bắt đầu T3; thời điểm push được đối chiếu trên GitHub.
+
+## 1. Dữ liệu được xem trước kế hoạch
+
+Chỉ đọc danh sách frame và đếm nhãn; chưa tính kích thước, tọa độ, yaw, score hoặc xem ảnh/point cloud. Đã kiểm cấu trúc đủ sáu lô. Mỗi lô có 6 frame, tổng 36 frame và 1.092 box (chưa lọc bán kính).
+
+| Lô | Car | Cyclist | Pedestrian | Bus | Truck | Tổng |
+|---|---:|---:|---:|---:|---:|---:|
+| lo1 | 142 | 69 | 9 | 0 | 0 | 220 |
+| lo2 | 82 | 34 | 14 | 4 | 11 | 145 |
+| lo3 | 138 | 38 | 7 | 0 | 0 | 183 |
+| lo4 | 135 | 30 | 5 | 0 | 0 | 170 |
+| lo5 | 123 | 49 | 10 | 0 | 0 | 182 |
+| lo6 | 128 | 59 | 5 | 0 | 0 | 192 |
+| **Tổng** | **748** | **279** | **50** | **4** | **11** | **1092** |
+
+Số liệu đã đối chiếu khớp bảng P1 cung cấp. Số đếm chưa chứng minh lô nào hỏng; ưu tiên đánh giá định lượng Car/Cyclist do đủ số lượng, các class hiếm vẫn phải ghi nhận khi kiểm mẫu.
+
+## 2. Giả thuyết và cách bác bỏ
+
+Không chỉ định trước lô hỏng từ số lượng box. Các giả thuyết áp cho từng lô/class trong phạm vi ngang ≤50 m; cần ≥20 box/class trên ≥3 frame để cảnh báo cả lô. Class ít hơn chỉ ghi quan sát, chưa kết luận.
+
+- H1, L-Z: có lô/class bị dịch độ cao có hệ thống. Cảnh báo khi |trung vị đáy − đáy tham chiếu| >0,30 m, ≥60% box đủ nền có sai lệch đáy cùng dấu >0,30 m, và độ lệch trung vị rõ hơn các lô đối chiếu cùng class ≥0,20 m. Bác bỏ nếu không đạt đồng thời các điều kiện; không có đủ nền/đối chiếu thì giữ giả thuyết chưa kiểm chứng.
+- H2, L-SIZE: có lô/class sai kích thước hàng loạt. Cảnh báo khi ≥60% box ra ngoài Bảng 4.3, ít nhất một trung vị cạnh nằm ngoài khoảng đó và lệch >15% so trung vị của các lô đối chiếu cùng class. Bác bỏ nếu không đạt đủ điều kiện. Riêng Bus/Truck ở lo2 không đủ số và không có đối chiếu giữa lô nên chưa kết luận hàng loạt.
+- H3, L-XY: có lô/class lệch tâm trên mặt bằng. Chỉ dùng box có ≥20 điểm trong box; cảnh báo khi ≥60% box hợp lệ lệch tâm điểm >0,30 m và độ dài vector lệch trung vị >0,30 m, lớn hơn đối chiếu ≥0,20 m. Bác bỏ nếu vector triệt tiêu hoặc tỷ lệ dưới 60%. Cụm điểm chỉ phủ một mặt, vật che khuất và box ma có thể gây cờ nhầm; thiếu số box hợp lệ thì chưa kết luận.
+- H4, L-YAW: có lô/class ngược đầu. Góc trục dài từ LiDAR chỉ xác định theo modulo π nên không chứng minh được đầu/đuôi. Script chỉ đề xuất mẫu khi hướng trục không khớp >30° ở ≥60% box đủ điểm, hoặc phân bố hướng khác rõ các lô đối chiếu. Bác bỏ kết luận ngược đầu nếu camera cho thấy hướng đúng trên mẫu. Chỉ xác nhận L-YAW khi bằng chứng đầu/đuôi cho thấy lệch >90° trên ≥3 box ở ≥3 frame, được người vòng 3 kiểm lại; không sửa yaw π từ PCA đơn thuần.
+
+## 3. Chỉ số và đối chiếu
+
+| Chỉ số theo lô/class | Đối chiếu | Ngưỡng kế hoạch |
+|---|---|---|
+| Trung vị z−h/2, sai lệch nền, tỷ lệ sai cùng dấu | REF_BASE trong README, nền quanh box, các lô khác cùng class | H1 |
+| Trung vị L/W/H, tỷ lệ ngoài Bảng 4.3 | Bảng 4.3 và trung vị các lô khác | H2 |
+| Trung vị vector tâm điểm trừ tâm box, tỷ lệ lệch | Box đủ điểm, đối chiếu cùng class | H3 |
+| Góc trục và hướng đầu theo camera | Góc modulo π và đầu/đuôi vật | H4 |
+
+Ghi rõ n, số frame, số box bị loại, độ phủ nền/điểm và mẫu đối chiếu. Không dùng ít điểm để khẳng định E6. Nếu cùng class ở đa số lô lệch tương tự, xem xét yếu điểm model chung trước khi quy lỗi riêng một lô. Khi không có lô đối chiếu đáng tin, ghi thiếu đối chiếu và yêu cầu kiểm thêm.
+
+## 4. Ngân sách 40 lượt mở
+
+| Lô | T1 thuộc 6 lô | Vòng 2 | Vòng 3 | Dự phòng | Tổng |
+|---|---:|---:|---:|---:|---:|
+| lo1 | 0 | 4 | 2 | 2 | 8 |
+| lo2 | 0 | 4 | 2 | 2 | 8 |
+| lo3 | 0 | 4 | 2 | 0 | 6 |
+| lo4 | 0 | 4 | 2 | 0 | 6 |
+| lo5 | 0 | 4 | 2 | 0 | 6 |
+| lo6 | 0 | 4 | 2 | 0 | 6 |
+| **Cộng** | **0** | **24** | **12** | **4** | **40** |
+
+T1 dùng frame Day24 riêng, hiện chưa mở box Day25. Nếu T1 mở một box trong sáu lô, trừ dự phòng và cập nhật số thực tế trước khi dùng lượt tiếp. Dự phòng ưu tiên lo1/lo2 do P2 sửa và lo2 có nhiều class; có thể chuyển lô kèm ghi thay đổi trước khi mở. Chỉ 36 lượt được lên lịch bắt buộc, không buộc tiêu hết dự phòng.
+
+Seed đề xuất `01`; dùng cùng chuỗi này ở QC. Sau khi script chạy, mỗi lô chọn 2 box có mức lệch chuẩn hóa lớn nhất theo cảnh báo, ưu tiên khác frame/class; thêm 2 box ngẫu nhiên không trùng từ phần còn lại ≤50 m bằng `random.Random("01:" + lot)`, danh sách đầu vào sắp theo (frame, box_id). Nếu không có cờ, chọn 4 box ngẫu nhiên trên các frame khác nhau khi có thể. Lưu danh sách trước khi soi; không chọn lại vì mẫu không thuận kết luận. Thiếu ứng viên thì lấy hết và chuyển lượt còn lại sang dự phòng có ghi lý do.
+
+Vòng 3: người khác kiểm ít nhất 2 box chưa dùng để xác nhận phép sửa, ưu tiên khác frame; nếu không sửa, kiểm 2 box mới ngẫu nhiên. Nếu cần mở lại box cũ, dùng dự phòng và tính thêm một lượt cho mỗi lần mở. Mỗi lần mở ghi riêng `opened=Y`, mã reviewer; script không tốn lượt. QC T6 là mẫu độc lập, không trừ ngân sách này.
+
+## 5. Luân chuyển và điều kiện dừng
+
+| Vai | Vòng 1 đọc script | Vòng 2 soi/sửa | Vòng 3 xác minh |
+|---|---|---|---|
+| P1 | lo1, lo2 | lo6 | lo5 |
+| P2 | lo3 | lo1, lo2 | lo6 |
+| P3 | lo4 | lo3 | lo1, lo2 |
+| P4 | lo5 | lo4 | lo3 |
+| P5 | lo6 | lo5 | lo4 |
+
+- Mỗi lô mở tối đa 4 lượt vòng 2 trước khi dùng dự phòng: 1 box khởi đầu và tối đa 3 box bổ sung khi nghi lỗi cả lô; đối chiếu cả mẫu có cờ và mẫu ngẫu nhiên theo mục 4. Cờ chỉ là ứng viên; xác nhận bằng tối thiểu 3 box khác frame có cùng dấu hiệu, rồi người vòng 3 kiểm độc lập. Không đủ bằng chứng thì Hold, không sửa hàng loạt để ép chỉ số đẹp.
+- Chỉ áp dụng phép sửa có phạm vi/tham số giải thích được; ghi fix_log, chạy lại chỉ số và soi mẫu kiểm độc lập. Nếu chỉ số mục tiêu xấu đi hoặc phát sinh lỗi rõ trên mẫu, hoàn tác và đưa bản thử ra khỏi ket-qua.
+- Không cờ chưa đủ để Release: vẫn kiểm mẫu ngẫu nhiên và QC cuối. Sau sửa còn lỗi cả lô rõ hơn đối chiếu thì Rework; bằng chứng mơ hồ thì Hold; chỉ còn lỗi lẻ hoặc yếu điểm model chung thì cân nhắc Release kèm ticket theo README.
+- T6 rút ≥60 box, mỗi lô ≥8 trong 50 m, seed `01`, trên phiên bản cuối và giữ lot_sha256. Nếu lô chỉ có 7 box đủ điều kiện thì xem hết, Hold và ghi qc_shortfall vào diagnosis.json; không bù bằng việc lặp box của lô đó.
+- P3 đếm audit_log trước khi mở lượt kế tiếp; dừng khi tổng opened=Y đạt 40. P2 kiểm checkpoint/push kế hoạch; P1 quản lý tag lock-d25 và submit-d25 theo thời gian thực, không ghi lùi giờ.
+
+## 6. Kiểm lại quy tắc do AI hỗ trợ
+
+P1 đối chiếu công thức/ngưỡng với README và thử ca có/không lệch; P2 kiểm mẫu phản ví dụ: box ít điểm, nền dốc, class hiếm và xe quay đầu. P3 lưu lý do cờ đúng/nhầm; P4 kiểm lại trên box khác sau sửa. Đây là các bước phải thực hiện ở T3–T6, chưa ghi nhận là đã hoàn tất.
+
+## 7. Nguồn phân công và thay đổi sau khóa
+
+Theo bảng nhóm đã cập nhật ngày 11/12/2026: https://nhom-1-day-25-batch-audit.kh-ng-gian-l-0136.chatgpt.site/. T1 chuyển sang P5; P2 lập và push T2. Sau khi có báo cáo đủ sáu lô từ P1 mới bắt đầu chọn box T4.
+
+- Bổ sung 11/12/2026 12:30 +0700: đối chiếu thống kê với P1, thống nhất thứ tự cột Bus/Truck và thêm tổng theo class. Giữ nguyên H1–H4, ngưỡng và ngân sách 40 lượt của bản đã push. Chỉ cập nhật trình bày/số tổng để bàn giao T3; chưa phân tích sâu Day25. Bản gốc được giữ trong commit `431bf8e`.
+
+Mọi thay đổi tiếp theo phải thêm thời gian thực, nội dung và lý do; giữ bản kế hoạch gốc trong Git.
