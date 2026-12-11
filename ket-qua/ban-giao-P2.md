@@ -14,7 +14,7 @@ Nguồn: https://nhom-1-day-25-batch-audit.kh-ng-gian-l-0136.chatgpt.site/ (bả
 
 Đã kiểm đủ sáu lô, 36 frame và 1.092 box. Trước kế hoạch chỉ đọc danh sách frame/số lượng theo class; không chạy phân tích sâu Day25. Checkpoint plan và công cụ setup/counts đạt. Vòng 3 được dành 2 box mới để xác minh; mở lại box cũ phải tính thêm lượt và dùng dự phòng.
 
-P2 thực hiện commit/push T2 vào fork nhóm; đối chiếu lịch sử GitHub để biết commit đã lên và thời điểm thực tế. Không coi thời gian viết tệp là bằng chứng push.
+T2 đã push lên nhánh `quang`, commit `431bf8eeaa26ecb643480a746fd7e3bac2505a6c`. Nhánh main được bảo vệ, cần tạo PR để P1 tiếp nhận/merge: https://github.com/dt2576/K5-L23-Day25-NguyenTanDung-2A202603031-Batch-Audit-Student/pull/new/quang. Chưa có PR được tạo từ phiên hỗ trợ; không ghi nhận đã merge.
 
 P1 nhận kế hoạch và gửi lại `batch_report.json`, `flags.csv`, `script_note.md` sau khi chạy đủ sáu lô. Hiện chưa có các đầu ra T3 này ở máy hoặc origin/main khi kiểm tra. Chưa tạo kết luận lỗi thay cho báo cáo đó.
 
@@ -45,9 +45,3 @@ Chạy từ thư mục repo:
 ```
 
 `local/run_lab.ps1` dùng Python bundled và phụ thuộc trong `local/python_deps`. Dữ liệu, mật khẩu và bản nháp trong local/data không đưa lên GitHub.
-
-## Bộ T1 để P5 tiếp nhận nếu dùng
-
-`local/t1_candidate/` có `t1_pp.json`, `t1_pre.csv`, `day24_candidate.csv`, `s04f25.pcd`, `provenance.json`, `pointcloud_source.json`, `cost_candidate.json` và bản nháp `prelabel_report_handoff_P5.md`. PCD 58.505 điểm, XYZ đã kiểm giữ nguyên từ BIN sequence_04 frame index 25 (đếm từ 0). Snapshot tham chiếu là K2 vòng 2 Day24, ghi đúng nguồn; chưa có lần sửa 10 box ở T1.
-
-Các tệp này chỉ có trên máy hiện tại và được Git bỏ qua; P5 nhận trực tiếp qua kênh chia sẻ dữ liệu của nhóm. Chưa gửi tin nhắn hoặc tải dữ liệu cho thành viên khác từ phiên này.
