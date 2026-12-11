@@ -1,6 +1,6 @@
 # Ghi chú ngưỡng và bằng chứng sơ bộ · P2 · Nhóm 03128
 
-**Thời điểm:** sau khi `audit_plan.md` đã được push. **Mục đích:** bàn giao cho P1 các điểm cần kiểm trong T3; đây **không phải** `diagnosis.json` hay kết luận lỗi cả lô. Không có box nào được mở để lập ghi chú này, nên chưa tốn lượt trong ngân sách 40.
+**Thời điểm:** sau khi `audit_plan.md` đã được push. Đây là số đo sơ bộ từ starter, chưa phải kết luận lỗi cả lô. Tôi chưa mở box nào trong CVAT, nên chưa dùng lượt nào trong ngân sách 40.
 
 ## Cách lấy số
 
