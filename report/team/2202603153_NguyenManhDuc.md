@@ -23,6 +23,8 @@
 | Một cảnh báo của script mà tôi cho là nhầm | `L-Z` ở lo1 | `batch_rule_base` so đáy box với số tham chiếu tuyệt đối: Cyclist lo1 −1,18 m so với −1,56 m. Nhưng so với mặt đất quanh từng box thì Car chỉ +0,07 m, Cyclist +0,21 m, cùng mức các lô khác: mặt đường ở các frame đó không nằm ở −1,7 m | Quy tắc độ cao nên so với `ctx.ground_z` chứ không so với số tuyệt đối |
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | lo6 shape 25424 (Bus P1 thêm ở `s03f57`, cách xe 36 m) | Box bị nghiêng (roll/pitch khác 0), trong khi file lô chỉ nhận hộp đứng, nên `fetch-job` từ chối xuất cả lô | Dựng đứng lại bằng `src/fix_tilt.py`, giữ nguyên tâm, kích thước, yaw |
 
+Một điều tôi còn phân vân: lo6 được sửa tay trong CVAT, còn 82/192 box và đáy Car vẫn cao hơn mặt đất +0,35 m (Cyclist +0,20 m). Tôi có chạy thử một phép sửa cả lô `fix_lot.py --dz -0.44` (không dùng làm bản nộp): giữ đủ 192 box, đáy Car về +0,08 m, Cyclist +0,11 m. Tôi chưa biết cách nào có công sửa thấp hơn so với nhãn chuẩn; sẽ đối chiếu khi Coach công bố đáp án.
+
 ## Exit ticket
 
 1. Lỗi một box là một box lệch, ví dụ một box E2 có đáy cách mặt đất hơn 0,3 m. Lỗi cả lô là cùng một độ lệch lặp trên cả class, ở mọi frame, và lệch rõ so với các lô khác của cùng model. Ví dụ `L-Z` ở lo6: trung vị (đáy box − mặt đất quanh box) của Car là +0,52 m (n=117) và Cyclist +0,55 m (n=56), trong khi lo1–lo5 chỉ +0,05…+0,14 m (Car). Người khác xác minh bằng cách tính lại trung vị này theo từng lô với `ctx.ground_z` trong `src/batch_checks.py`.
