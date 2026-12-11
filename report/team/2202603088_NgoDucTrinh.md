@@ -25,4 +25,4 @@ Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chi�
 
 ## Sử dụng AI
 
-Claude chạy script, đếm điểm trong box, ghi `audit_log.csv`, ba phiếu lỗi, báo cáo lỗi model và bản nháp báo cáo này. Claude cũng nhìn ảnh chụp màn hình CVAT (có điểm LiDAR và ảnh camera) khi chọn box; tôi sẽ hỏi Coach xem cách dùng AI này có được phép không. Trước khi nộp tôi tự mở lại s01f33 p8, s03f45 p18 và s03f45 p3 bằng mắt.
+Claude chạy script, đếm điểm trong box, ghi `audit_log.csv`, ba phiếu lỗi, báo cáo lỗi model và bản nháp báo cáo này. Claude cũng nhìn ảnh chụp màn hình CVAT (có điểm LiDAR và ảnh camera) khi chọn box.
