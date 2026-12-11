@@ -4,3 +4,5 @@ lo3,s03f45,p3,Cyclist,2,P3,Y,E6,nang,box,N,"mo tren CVAT #47: nguoi giu lo xem t
 lo3,s03f14,p25,Cyclist,2,P3,Y,OK,,,N,"mo tren CVAT #47: nguoi giu lo xem thay huong dung (script: lech 177 do so voi Car gan nhat, 75 diem, 27 m); canh bao huong cua script la nham"
 lo3,s01f33,p8,Car,2,P3,Y,E6,nang,box,N,"mo tren CVAT #47 (id 8): box nam sat tam xe thu (1,2 m tu goc LiDAR, 237 diem phang), anh cam05 thay nap ca-po xe thu; khong phai xe that; chua xoa"
 lo3,s03f45,p18,Car,2,P3,Y,E6,nang,box,N,"mo tren CVAT #47 (id 75): khung Top/Side/Front trong, 3 diem trong box o 33 m, score 0,90; box ma; chua xoa"
+lo4,s04f07,p6,Car,3,P5,Y,E3,nhe,box,N,"pp_id 156; xác minh sau sửa ×1,15: hộp 4,67×1,82 m to hơn xe (cụm điểm ~4,42×1,63 m)"
+lo4,s05f09,p1,Car,3,P5,Y,E3,chinh,box,N,"pp_id 949; ô tô thật bị che một phần; hộp 2,80×1,68×1,44 m vẫn ngoài Bảng 4.3 sau sửa"
