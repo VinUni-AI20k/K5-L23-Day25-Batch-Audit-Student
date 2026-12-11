@@ -17,12 +17,12 @@ Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chi�
 
 ## Exit ticket
 
-**1. Lỗi cả lô khác lỗi một box thế nào?** Lỗi cả lô lặp lại trên cả một class và đo được bằng trung vị; lỗi một box chỉ ở box đó. Ví dụ L-YAW ở lo3: script gắn 7/17 xe đạp (41%) lệch hướng trên 135° so với Car gần nhất, nhưng tôi mở 3 box thì chỉ 1 ngược (s01f33 p23), 1 là nhiễu, 1 đúng (s03f14 p25). Chưa đủ 2/3 nên không kết luận cả lô, chỉ ghi lỗi lẻ E1 vào TK-01. Số đo để người khác kiểm: `batch_checks.py` ctx.neighbors bán kính 8 m.
+**1. Lỗi cả lô khác lỗi một box thế nào?** Lỗi cả lô lặp lại trên cả một class và đo được bằng trung vị; lỗi một box chỉ ở box đó. Ví dụ L-YAW ở lo3: script gắn 7/17 xe đạp (41%) lệch hướng trên 135° so với Car gần nhất, nhưng tôi mở 3 box thì chỉ 1 ngược (s01f33 p23), 1 là nhiễu, 1 đúng (s03f14 p25). Chưa đủ 2/3 nên không kết luận cả lô, chỉ ghi lỗi lẻ E1 vào TK-01. Tỉ lệ ngược hướng của các lô khác: lo1 26%, lo4 20%, lo5 13%, lo6 37% (lo3 41%); và 10/17 xe đạp lo3 không lệch, nên không phải cả class bị ngược. Số đo để người khác kiểm: `batch_checks.py` ctx.neighbors bán kính 8 m.
 
 **2. Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác?** Tôi chưa làm phép sửa nào ở lo3 vì không có lỗi cả lô, nên tôi không có chỉ số trước/sau của lo3. Cách tôi sẽ làm khi sửa: đo lại trung vị độ cao đáy so với mặt đất trước và sau, rồi mở ít nhất 2 box khác chưa từng mở để xác minh, ghi vào `audit_log.csv`.
 
-**3. Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC.** Quy tắc gợi ý của `qc_sample.py` là Hold khi dưới 8 box mỗi lô. Nhóm chọn Hold cho lô đó; ghi vào `decision.md` kèm lý do, và vào `verdict_revised.json` nếu đổi quyết định.
+**3. Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC.** Dưới 8 box thì lệnh rút mẫu lấy hết box của lô đó và bù từ lô khác cho đủ 60. Nhóm xem hết, chọn Hold, ghi `qc_shortfall` trong `diagnosis.json` (ví dụ "Còn 7 box trong bán kính 50 m sau sửa") và giữ Hold đến lúc nộp (theo `lab-25.md`).
 
 ## Sử dụng AI
 
-Claude chạy script, đếm điểm trong box, ghi `audit_log.csv`, ba phiếu lỗi, báo cáo lỗi model và bản nháp báo cáo này. Tôi cần tự xem lại các box trước khi nộp.
+Claude chạy script, đếm điểm trong box, ghi `audit_log.csv`, ba phiếu lỗi, báo cáo lỗi model và bản nháp báo cáo này. Claude cũng nhìn ảnh chụp màn hình CVAT (có điểm LiDAR và ảnh camera) khi chọn box; tôi sẽ hỏi Coach xem cách dùng AI này có được phép không. Trước khi nộp tôi tự mở lại s01f33 p8, s03f45 p18 và s03f45 p3 bằng mắt.

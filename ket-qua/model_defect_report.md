@@ -4,7 +4,7 @@ Phạm vi: lo3 (lô vòng 2 của P3). Các lô khác do người giữ lô vi�
 
 ## 1. Tóm tắt
 
-Lo3 không có lỗi cả lô. Script gắn cờ L-Z nhưng độ cao đáy so với mặt đất đúng (Car 0,05 m, Cyclist 0,06 m, Pedestrian 0,00 m; lo6 lệch 0,52–0,87 m), nên cờ này là báo nhầm. Dấu hiệu L-YAW (7/17 xe đạp lệch hướng) chỉ xác nhận ở 1 trong 3 box đã mở nên không đủ kết luận cả lô. Lỗi lẻ đã xác nhận trên CVAT (5 box mở): 1 xe đạp ngược hướng, 1 cụm nhiễu, 2 box Car ma (3 điểm; đặt trên xe thu); còn nhiều box nghi là box ma chưa mở. Chưa sửa lô; ghi vào phiếu lỗi.
+Lo3 không có lỗi cả lô. Script gắn cờ L-Z nhưng độ cao đáy so với mặt đất đúng (Car 0,05 m, Cyclist 0,06 m, Pedestrian 0,00 m; lo6 lệch 0,52–0,87 m), nên cờ này là báo nhầm. Dấu hiệu L-YAW (7/17 xe đạp lệch hướng, 41%, cao nhất 6 lô; lo6 37%, lo1 26%, lo4 20%, lo5 13%) chỉ xác nhận ở 1 trong 3 box đã mở, và 10/17 xe đạp lo3 không lệch, nên không đủ kết luận cả lô. Lỗi lẻ đã xác nhận trên CVAT (5 box mở): 1 xe đạp ngược hướng, 1 cụm nhiễu, 2 box Car ma (3 điểm; đặt trên xe thu); còn nhiều box nghi là box ma chưa mở. Chưa sửa lô; ghi vào phiếu lỗi.
 
 ## 2. Lỗi theo class × khoảng cách × batch
 
@@ -31,7 +31,12 @@ Nghi ngờ do script đo, chưa mở: 3 Car dưới 5 điểm (p6, s05f24 p17, p
 
 ## 4. So với Day 24
 
-Chưa so sánh. Số liệu Day 24 của nhóm không nằm trong repo này nên không viết số hay nhận xét. Cần người giữ dữ liệu Day 24 điền mục này.
+Nguồn: `ket-qua/prelabel_report.md` (frame T1 `s04f05` của Day 24, do người làm T1 điền).
+
+- Pre-label (model) so với nhãn Day 24 v1 của nhóm: giữ 1, sửa 10, xóa 6, thêm 6 box, công sửa 12,8 (so với 2,8 khi chỉ sửa pre-label). Nghĩa là nhãn Day 24 và đầu ra của model khác nhau nhiều; lỗi lô 3 lại là lỗi của model, không phải lỗi người gán.
+- Cùng kiểu lỗi giữa frame T1 và lo3: box ma đặt đúng vị trí xe thu (T1: p15 cách xe 0,5 m; lo3: s01f33 p8, TK-03), box ngược hướng (T1: p9 và p11; lo3: s01f33 p23, TK-01), và box ma ở xa ít điểm (T1: p16, p17; lo3: s03f45 p18, TK-02).
+- Khác: ở T1 `checks.py` bỏ sót lỗi hướng và box ma ở xa; ở lo3 script đo cả lô cũng không thấy lỗi hướng cả lô, chỉ thấy tỉ lệ 41% mà cần xem tay.
+- Giới hạn: đây là một frame Day 24 và một lô, nên chỉ so được kiểu lỗi chứ chưa so được tần suất.
 
 ## 5. Chưa xem
 
