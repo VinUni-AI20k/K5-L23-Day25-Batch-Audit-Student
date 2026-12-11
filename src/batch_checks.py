@@ -106,25 +106,125 @@ def rule_points(box, ctx):
     return ["E6"] if len(ctx.points_in(box)) < 5 else []
 
 
-# ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
+# ---- Lot rules (P1 · Nhóm T12). Each returns {"flag", "type", "evidence"}. ----
+
+def _yaw_diff_deg(a, b):
+    d = abs(a - b) % math.tau
+    return math.degrees(min(d, math.tau - d))
+
 
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """H1 · L-Z: median (box_base - ground_z) > 0.30 m with >= 70% consistent-direction shift (n >= 10)."""
     evidence, flag = {}, False
-    for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+    for cls in SIZES:
+        diffs = []
+        for b in lot:
+            if b["label"] != cls:
+                continue
+            gz = ctx.ground_z(b)
+            if gz is not None:
+                diffs.append(base(b) - gz)
+        if len(diffs) < 10:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
+        med = round(statistics.median(diffs), 3)
+        sign = 1 if med >= 0 else -1
+        consistent = sum(1 for d in diffs if d * sign > 0.25) / len(diffs)
+        evidence[f"median_dz_{cls.lower()}"] = med
+        evidence[f"median_base_{cls.lower()}"] = round(
+            statistics.median(base(b) for b in lot if b["label"] == cls), 3
+        )
+        evidence[f"n_gz_{cls.lower()}"] = len(diffs)
+        evidence[f"consistent_z_{cls.lower()}"] = round(consistent, 3)
+        if abs(med) > 0.30 and consistent >= 0.70:
             flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
+            evidence[f"flagged_{cls.lower()}"] = True
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """H2 · L-SIZE: > 80% outside Table 4.3 and > 30% E3 (>15% outside Table 4.3), n >= 10."""
+    evidence, flag = {}, False
+    for cls, bounds in SIZES.items():
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < 10:
+            continue
+        out_43 = sum(
+            any(not lo <= b[k] <= hi for k, (lo, hi) in zip("lwh", bounds))
+            for b in grp
+        )
+        e3_cnt = sum(1 for b in grp if rule_size(b, ctx))
+        out_share = round(out_43 / len(grp), 3)
+        e3_share = round(e3_cnt / len(grp), 3)
+        evidence[f"n_{cls.lower()}"] = len(grp)
+        evidence[f"out43_share_{cls.lower()}"] = out_share
+        evidence[f"e3_share_{cls.lower()}"] = e3_share
+        evidence[f"med_lwh_{cls.lower()}"] = [round(statistics.median(b[k] for b in grp), 2) for k in "lwh"]
+        if out_share > 0.80 and e3_share > 0.30:
+            flag = True
+            evidence[f"flagged_{cls.lower()}"] = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """H3 · L-XY: median horizontal offset |med_dx, med_dy| of points_in on Cyclist > 0.25 m (n >= 10).
+
+    Cyclist is used as the primary detector because large Car boxes exhibit LiDAR self-occlusion
+    along the longitudinal axis even on clean lots. Car stats are also reported in evidence.
+    """
+    evidence, flag = {}, False
+    for cls in ("Car", "Cyclist", "Pedestrian"):
+        dxs, dys = [], []
+        for b in lot:
+            if b["label"] != cls:
+                continue
+            pts = ctx.points_in(b)
+            if len(pts) >= 5:
+                dxs.append(float(np.median(pts[:, 0])) - b["x"])
+                dys.append(float(np.median(pts[:, 1])) - b["y"])
+        if len(dxs) < 10:
+            continue
+        mdx, mdy = statistics.median(dxs), statistics.median(dys)
+        mag = round(math.hypot(mdx, mdy), 3)
+        evidence[f"n_xy_{cls.lower()}"] = len(dxs)
+        evidence[f"med_dx_{cls.lower()}"] = round(mdx, 3)
+        evidence[f"med_dy_{cls.lower()}"] = round(mdy, 3)
+        evidence[f"med_xy_mag_{cls.lower()}"] = mag
+        if cls == "Cyclist" and mag > 0.25:
+            flag = True
+            evidence["flagged_cyclist"] = True
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """H4 · L-YAW: >= 70% of parallel same-side Cyclist-Car pairs (r <= 12 m, n >= 8) opposite (> 150 deg)."""
+    evidence = {}
+    cycs = [b for b in lot if b["label"] == "Cyclist"]
+    r8_diffs = []
+    same_dir = opp_dir = 0
+    for b in cycs:
+        cars8 = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+        if cars8:
+            near8 = min(cars8, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+            r8_diffs.append(_yaw_diff_deg(b["yaw"], near8["yaw"]))
+        cars12 = [
+            o for o in ctx.neighbors(b, 12.0)
+            if o["label"] == "Car" and (o["y"] * b["y"] > 0) and abs(o["y"] - b["y"]) < 6.0
+        ]
+        par = [o for o in cars12 if _yaw_diff_deg(b["yaw"], o["yaw"]) < 30.0 or _yaw_diff_deg(b["yaw"], o["yaw"]) > 150.0]
+        if par:
+            near = min(par, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+            if _yaw_diff_deg(b["yaw"], near["yaw"]) < 30.0:
+                same_dir += 1
+            else:
+                opp_dir += 1
+    par_total = same_dir + opp_dir
+    opp_share = round(opp_dir / par_total, 3) if par_total else 0.0
+    evidence["n_pairs_8m"] = len(r8_diffs)
+    evidence["gt135_share_8m"] = round(sum(1 for d in r8_diffs if d > 135.0) / len(r8_diffs), 3) if r8_diffs else 0.0
+    evidence["n_parallel_same_side"] = par_total
+    evidence["opp_parallel_share"] = opp_share
+    flag = par_total >= 8 and opp_share >= 0.70
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
