@@ -41,4 +41,4 @@ Cách rút box: Mỗi lô bị script cảnh báo: mở tối đa **3 box bị g
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
--
+- thay đổi 21:55 (P3 ghi bổ sung): lo3 mở 5 box (dùng 1 lượt dự phòng, vượt mức "tối đa 3 box" ở mục 4): 3 xe đạp để kiểm tra L-YAW (TK-01) và 2 Car nghi box ma (s01f33 p8, s03f45 p18; TK-02, TK-03). Còn 2 lượt cho P4 verify vòng 3.
