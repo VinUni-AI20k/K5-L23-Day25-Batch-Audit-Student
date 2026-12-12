@@ -35,7 +35,7 @@
 ## 4. Việc còn thiếu trước khi chốt
 
 - Thành viên xác nhận trực tiếp các lượt audit và QC mang mã vai của mình. Mức 36/40 và 60 dòng QC ở trên là số trong CSV đã nhận. Cần ghi bổ sung lượt thực tế nếu có.
-- Code cấp lô dùng một số ngưỡng khác audit plan. Cần đối chiếu H1–H4, làm rõ điều chỉnh và ghi thời điểm/lý do ở mục thay đổi của kế hoạch.
+- Code hiện đã so liên lô và ghi rõ guard/cờ phụ; H4 đăng ký ở lo3 chưa đạt nhưng chỉ số phụ phát hiện `8/9`. Điều chỉnh có trong change log. Còn cần Coach đối chiếu mã và xác nhận box trên CVAT.
 - Chốt các trường hợp nghi box dư, cập nhật nhãn và chấm lại QC nếu đổi hình học file cuối.
 - P2/P3 hoàn thiện báo cáo cá nhân. Từng người bổ sung phần trải nghiệm và phản biện thực tế trước đợt nộp cuối.
 
