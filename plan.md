@@ -85,28 +85,30 @@ Chỉ chạy tiếp khi lệnh trước thành công. Nếu chưa thay code/JSON
 
 ## 4. Bước 2 — xử lý code khác audit plan
 
-**Ưu tiên cao nhất trong phần kỹ thuật, dự kiến 30–45 phút hoặc hơn nếu phải sửa code.** Bốn giả thuyết đã push khác tiêu chí đang quyết định cờ:
+**Ưu tiên cao nhất trong phần kỹ thuật.** Bốn giả thuyết đã push ban đầu khác tiêu chí code Giang viết. Theo rubric, đã sửa `src/batch_checks.py` để so liên lô và xuất evidence cho mọi lô. Quy tắc hiện hành và giới hạn được ghi ở `ket-qua/script_note.md`:
 
-| Quy tắc | Kế hoạch gốc `audit_plan.md` | Code hiện tại |
+| Quy tắc | Kế hoạch gốc `audit_plan.md` | Code trong commit `35602f4` trước khi Quang sửa |
 | --- | --- | --- |
 | H1 / `L-Z` | `n≥10`, `|median dz|>0.30 m`, cách trung vị cùng class ở các lô đối chiếu ít nhất `0.20 m`. | `n≥10`, `|median dz|>0.30 m`, ≥70% box lệch cùng chiều hơn `0.25 m`; thiếu so liên lô. |
 | H2 / `L-SIZE` | `n≥10`, trên 35% ngoài Bảng 4.3, cao hơn trung vị đối chiếu ít nhất 20 điểm phần trăm. | Trên 80% ngoài bảng và trên 30% có E3; thiếu so liên lô. |
 | H3 / `L-XY` | Từng class đủ mẫu, ≥5 điểm/box, `n≥10`, `|median vector|>0.30 m`, cao hơn đối chiếu ít nhất `0.15 m`. | Chỉ Cyclist kích hoạt với `>0.25 m`; Car/Pedestrian chỉ có thống kê; thiếu so liên lô. |
 | H4 / `L-YAW` | Car gần nhất trong 8 m, ≥8 cặp, ≥60% lệch trên 135°, cao hơn đối chiếu ít nhất 25 điểm phần trăm. | Kích hoạt bằng cặp trong 12 m, cùng phía, chỉ lấy cặp gần song song/ngược; ≥70% lệch trên 150°. Số đo 8 m không quyết định cờ. |
 
-`run()` đang xử lý từng lô độc lập, chưa tổng hợp mốc cùng class từ các lô còn lại. Mục 5 “Thay đổi sau khóa” của audit plan hiện trống.
+Ở commit `35602f4`, `run()` xử lý từng lô độc lập, chưa tổng hợp mốc cùng class từ các lô còn lại; mục 5 trong audit plan còn trống.
 
-Thứ tự xử lý đề xuất:
+**Cập nhật sau yêu cầu sửa code:** điểm này đã xử lý trong `src/batch_checks.py` trên nhánh hiện tại. H1–H3 nay so với peer median và giữ evidence mọi lô; các guard chống cảnh báo nhầm và H4 phụ được mô tả tại `ket-qua/script_note.md` và change log ở `ket-qua/audit_plan.md`.
 
-1. [ ] **Giữ bản tái lập hiện tại làm mốc.** Không chọn ngưỡng để cố giữ kết quả bốn lô đã biết.
-2. [ ] **Bổ sung phép kiểm H1–H4 gốc làm kiểm tra chính:** tính số đo đủ sáu lô trước; lấy trung vị các lô còn lại có đủ mẫu cùng class; không đưa lô đang xét vào mốc đối chiếu. Thiếu mẫu đối chiếu thì ghi chưa đủ căn cứ.
-3. [ ] **Giữ chỉ số hiện tại làm kiểm tra bổ sung khi hữu ích:** độ đồng nhất chiều Z, thống kê Cyclist để hạn chế tự che khuất của Car, cặp cùng phía 12 m. Ghi rõ khác tiêu chí đăng ký và có thể bỏ sót gì.
-4. [ ] **Ghi thay đổi thực tế với giờ và lý do** vào mục 5 audit plan, giữ nguyên phần giả thuyết gốc. Quang chuẩn bị nội dung kỹ thuật, Giang cập nhật kế hoạch chung trước khóa bài. Nếu nhóm đổi tiêu chí chính, phải ghi đầy đủ thay vì chỉ mô tả ở `script_note.md`.
-5. [ ] **Cho phép truy số đo cả khi không gắn cờ.** Hiện báo cáo chỉ giữ evidence của rule có cờ; `L-NONE` sau sửa có evidence rỗng. Bổ sung bảng chẩn đoán/ghi chú có `n`, số đo trước/sau, ngưỡng và mốc đối chiếu.
-6. [ ] **Tổng hợp số/tỷ lệ E-code theo lô/class.** Ghi rõ script tự sinh E2/E3/E6; E6 là nghi vấn ít điểm. Không mô tả E1/E4/E5/E7/E8 là đã được kiểm tự động đầy đủ.
-7. [ ] **Nếu chỉnh code**, kiểm tra tình huống thiếu mẫu/class đối chiếu, sát ngưỡng, cùng sai lệch ở mọi lô, cặp Cyclist–Car ngược chiều hợp lệ. Chạy lại đủ sáu lô, so từng cảnh báo và cập nhật ghi chú/quyết định theo kết quả mới.
+Các thay đổi code đã thực hiện sau khi nhận ảnh rubric:
 
-**Xong bước này khi:** code, tiêu chí công bố và báo cáo thống nhất; mọi thay đổi/giới hạn được ghi rõ. Không yêu cầu kết quả sau chỉnh phải giống mốc hiện tại.
+1. [x] Tính metrics đủ sáu lô và so với các lô cùng class, bỏ lô đang xét khỏi peer median.
+2. [x] Xuất n, median, chênh peer và điều kiện cờ kể cả `L-NONE`; ghi riêng cờ đăng ký và tín hiệu phụ H4.
+3. [x] Thêm guard đã nêu lý do: H1 consistency để tránh Pedestrian lo5; H2 chữ ký cạnh để phân biệt scale cả lô với outlier rải rác; H3 không kết luận từ Car-only centroid bias.
+4. [x] Ghi thay đổi và giờ/lý do vào mục 5 của `ket-qua/audit_plan.md`, giữ nguyên giả thuyết gốc.
+5. [x] Chạy lại sáu lô: trước sửa 516 cờ box và bốn lô có tín hiệu; sau sửa 395 cờ box và không lô nào có cờ batch. `lo2` và `lo5` không bị gắn cờ nhầm trên data này.
+6. [ ] Đối chiếu true/false positive với đáp án Coach, kiểm thủ công từng box nghi vấn và xác nhận bằng camera/side-view. Kết quả hiện tại chưa là xác nhận ground truth.
+7. [ ] Nếu Coach đưa bằng chứng ngược, cập nhật ngưỡng/quyết định, log lại thay đổi, chạy lại đầu/cuối; không sửa nhãn chỉ để ép kết quả khớp.
+
+**Trạng thái:** code và ghi chú hiện thống nhất; dữ liệu tái lập được. Bước chỉ hoàn tất khi Coach xác nhận các mã cảnh báo và người kiểm xác nhận box trên CVAT.
 
 ## 5. Bước 3 — nhận bàn giao và xác minh phần T4 của Quang
 
@@ -272,12 +274,12 @@ Mốc 15:00/17:25 trong đề là giờ của buổi lab, không phải trạng 
 
 | Ưu tiên | Tiêu chí / thiếu sót | Tình trạng sau chỉnh | Việc phải làm để chốt |
 | ---: | --- | --- | --- |
-| 1 | Chẩn đoán từng lô (27đ) | Có chỉ số và ví dụ bốn cảnh báo; code hiện lệch H1–H4 và thiếu so liên lô. CVAT import khớp JSON nhưng chưa chứng minh box khớp vật. | Mở đúng các task fixed; trên từng lô ghi ít nhất một kết quả có frame/box, số đo, lô đối chiếu/Bảng 4.3 và camera/side view khi cần. Chọn H1–H4 đăng ký hay đổi tiêu chí; chạy lại đủ sáu lô và ghi kết quả từng `L-*`, gồm `L-NONE`/mẫu nhỏ. Không gọi `L-NONE` là mọi box đúng. |
+| 1 | Chẩn đoán từng lô (27đ) | Code hiện so peer và lưu evidence từng lô; đã tái lập bốn ứng viên và không gắn cờ `lo2`/`lo5`. CVAT import khớp JSON nhưng chưa chứng minh box khớp vật. H4 `lo3` đạt rule phụ, chưa đạt H4 đăng ký. | Mở đúng các task fixed; trên từng lô ghi kết quả có frame/box, số đo, lô đối chiếu/Bảng 4.3 và camera/side view. Đối chiếu mã với Coach, gồm các trường hợp `L-NONE`/mẫu nhỏ. |
 | 2 | Quyết định & QC (12đ) | `qc.csv` có 60 dòng, tối thiểu 8/lô, seed T12 và hash đúng; chưa xác nhận người chấm trực tiếp. `decision.md` đã sửa lời giải thích để khớp RUBRIC. | Xác nhận 60 dòng trên đúng tệp cuối; rà 19 box ít điểm và ít nhất hai nghi vấn lo6; tính công sửa so với nhãn tham chiếu; quyết định theo bảng điểm rubric. Nếu thiếu mẫu thì Hold + `qc_shortfall` và `root_cause`. |
 | 3 | Công sửa (12đ) | `fix_log.csv` có 4 phép sửa, phạm vi/lý do/số trước-sau và box xác minh theo hồ sơ. Chưa có nhãn Coach để tính công gốc, công tham chiếu và tệp cuối theo công thức rubric. | Xin/nhận nhãn tham chiếu Coach; ghép BEV-IoU≥0,5 trong 50m, tính `0.3×xóa + thêm + 0.5×sửa`, rồi mức cải thiện cho từng lô đủ điều kiện. Kiểm dung sai từng phép sửa, cập nhật báo cáo bằng số đo thật. |
 | 4 | Kế hoạch & ngân sách (8đ) | 36/40 trong CSV; audit plan ghi rõ giờ rà soát, nhưng chưa chứng minh giờ push bằng timestamp commit. H1–H4 khác code đã chạy. | Coach xác nhận mốc push theo GitHub; nhóm ghi giờ/lý do thay đổi tiêu chí trước lock và tổng lượt thực tế sau khi xác nhận. Không sửa thời gian quá khứ. |
 | 5 | Báo cáo lỗi model/phiếu lỗi (13đ) | Báo cáo có bảng class×khoảng cách×lô, nguyên nhân đề xuất, 4 ticket. Đã bổ sung đối chiếu Day24 có số liệu của Quang. | P2/nhóm đối chiếu hai điểm yếu Day24 và các ví dụ ticket với hồ sơ nguồn; Coach xem lại ít nhất ba phiếu. Sửa mọi nguyên nhân nếu bằng chứng khác. |
-| 6 | Script (15đ) | Chạy đủ sáu lô, tái lập 516→395 cờ, có mô tả cảnh báo nhầm/bỏ sót; chưa xác nhận mã phát hiện với đáp án Coach. | Sau khi thống nhất H1–H4, chạy lại đầu/cuối; nêu từng lô Coach cài lỗi nào, code bắt/bỏ sót/nhầm gì. Thêm số liệu so sánh và ví dụ có thể truy vết. |
+| 6 | Script (15đ) | Code mới so liên lô, lưu evidence `L-NONE`, tái lập 516→395 cờ box, bốn ứng viên trước và zero sau. Guard và H4 phụ có giải thích; chưa xác nhận với đáp án Coach. | So từng lô với đáp án Coach: nêu mã bắt đúng, bỏ sót, cảnh báo nhầm, dùng evidence theo class và ví dụ truy vết; điều chỉnh nếu cần và ghi change log. |
 | 7 | Slide & phản biện (8đ) | PDF có 5 trang và số cụ thể; đã bổ sung bài học Day24 vào báo cáo cá nhân, chưa có chất vấn thực tế. | Trong buổi phản biện, ghi câu hỏi, câu trả lời có số, điều chưa kiểm, vì sao giữ/đổi verdict. Cập nhật slide/report sau phản biện, dùng `verdict_revised.json` nếu đổi verdict. |
 | 8 | Exit ticket (5đ) | Báo cáo Quang đã trả lời đủ ba câu; câu trả lời hiện dựa trên số có trong hồ sơ. | Quang xác nhận đó là câu trả lời của mình; P2/P3 nộp báo cáo cá nhân. Không điền trải nghiệm cá nhân thay người khác. |
 

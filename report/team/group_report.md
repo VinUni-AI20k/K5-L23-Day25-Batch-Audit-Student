@@ -42,7 +42,7 @@
 ## 5. Đối chiếu với rubric sau khi nhận nhận xét
 
 - **Kế hoạch:** `audit_plan.md` có ngân sách và giả thuyết; đã thêm ghi chú đối chiếu H1–H4 và giới hạn của Git timestamp. Commit có thời gian tạo trước 15:00 không chứng minh được thời điểm push; cần Coach xác nhận nếu chấm theo push.
-- **Script/chẩn đoán:** kết quả 516→395 cờ tái lập được, nhưng code khác ngưỡng H1–H4 và thiếu so liên lô. Bốn mã cảnh báo là kết quả theo code hiện tại, chưa xác nhận đúng theo đáp án Coach. Không dùng “0 cảnh báo sau sửa” để kết luận tự động cả sáu lô tốt.
+- **Script/chẩn đoán:** code đã được sửa để so các lô cùng class, lưu evidence cả khi `L-NONE`, và ghi các guard/cờ phụ rõ ràng. Chạy lại cho 516→395 cờ box, bốn lô ứng viên trước và không còn cờ batch sau sửa. `lo3` chỉ đạt chỉ số yaw phụ, chưa đạt H4 đăng ký. Chưa đối chiếu đáp án Coach; không dùng “0 cảnh báo sau sửa” để tự kết luận cả sáu lô tốt.
 - **Sửa:** `fix_log.csv` ghi phạm vi, lý do, số đo trước/sau và mẫu xác minh theo hồ sơ. Chưa tính công sửa theo nhãn tham chiếu của Coach, nên chưa thể tính mức giảm công theo công thức rubric.
 - **Lỗi model:** đã bổ sung bảng class × khoảng cách × lô và bốn phiếu; đối chiếu Day 24 trong `model_defect_report.md` dùng thống kê Quang L1 (`E8 11/24`, `E2 7/24`; sau vòng 2 `2/80`). Ví dụ theo từng ticket vẫn cần Coach xác nhận khi xem lại.
 - **Quyết định/QC:** rubric yêu cầu xét lỗi cả lô còn lại và công sửa so với bản tham chiếu. QC CSV có 60 dòng, nhưng cần xác nhận việc chấm thật và kiểm các box nghi dư; phán quyết hiện là ban đầu, chưa khóa.
