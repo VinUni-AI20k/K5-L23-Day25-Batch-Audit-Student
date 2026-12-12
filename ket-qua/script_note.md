@@ -17,6 +17,7 @@
    - **`L-XY` ở `Car` trên cả 6 lô (`lo1`–`lo6`):** `median_distance_car` ở tất cả 6 lô đều nằm trong khoảng `0,877–1,234 m` vì cảm biến LiDAR chỉ quét được 1 mặt bên của xe hướng về xe thu dữ liệu, khiến tâm cụm điểm `points_in` bị kéo lệch về phía mặt ngoài so với tâm hình học của box.
    - **`L-Z` ở `Pedestrian` của `lo3` (`n=7`):** Lệch so với `REF_BASE` (`-1,730` vs `-1,46 m`), nhưng `median_base_ground_pedestrian = +0,005 m` chứng tỏ box vẫn chạm đúng mặt đất tại khung hình đó (mặt đường thấp hơn tham chiếu chung).
    - **`L-YAW` ở `lo1, lo3, lo6`:** Mới chỉ là dấu hiệu tương đối so với `Car` lân cận; nếu đoạn đường có xe đạp đi ngược chiều hoặc đỗ ven đường thì script vẫn gắn cờ dù hướng box đúng.
+   - **Sau khi chốt `lo1` (217 box) và `lo2` (144 box):** các chỉ số gần như không đổi — `lo1` `L-SIZE` Car `0,584`, `L-XY median_dx = −0,201 m`, `L-YAW 25,7%`; `lo2` `L-SIZE` Car `0,508`, `L-XY median_dx = −0,461 m`. Vì vậy các cờ này vẫn là cảnh báo nhầm toàn model, không phải lỗi cả lô; không sửa `yaw` của lo1 (không dùng `--dyaw`); chỉ `lo4` (`L-SIZE`, 0/135) và `lo6` (`L-Z`, +0,52…+0,87 m) là lỗi thật.
 
 3. **Thứ script không bắt được và cách nhóm bù bằng cách mở box:**
    - **Hướng đầu/đuôi thật (`E1`) của `Car` và `Cyclist`:** Point cloud thưa không phân biệt rõ đầu–đuôi xe; ở Vòng 2 nhóm mở **2–3 box `Cyclist`** trên các lô bị cảnh báo `L-YAW` (`lo3`, `lo6`, `lo1`) và đối chiếu **ảnh camera** để xác nhận có ngược hướng thật hay không.

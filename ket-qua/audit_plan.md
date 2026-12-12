@@ -42,3 +42,4 @@ Cách rút box: Mỗi lô bị script cảnh báo: mở tối đa **3 box bị g
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
 - thay đổi 21:55 (P3 ghi bổ sung): lo3 mở 5 box (dùng 1 lượt dự phòng, vượt mức "tối đa 3 box" ở mục 4): 3 xe đạp để kiểm tra L-YAW (TK-01) và 2 Car nghi box ma (s01f33 p8, s03f45 p18; TK-02, TK-03). Còn 2 lượt cho P4 verify vòng 3.
+- thay đổi (P2 ghi bổ sung): lo1 mở **10 box** trong CVAT (kế hoạch 7 box): 4 box xóa là box ma chắc chắn, 1 `Truck` thật được thêm, 4 box xác minh là vật thật và 1 box nghi được mở kiểm tra. 8 box còn lại chỉ đối chiếu cụm điểm nên ghi `opened=N` (không mở CVAT). Không sửa `yaw` cho bất kỳ box nào, kể cả 9 Cyclist bị gắn cờ `L-YAW` lệch > 135° (cảnh báo nhầm toàn model). lo2 **không mở thêm box nào** (0 lượt), chỉ xóa 1 box sai bằng `fix_lot.py --drop` sau QC của P4. Tổng `opened=Y` thực tế là **29/40**, còn 11 lượt dự phòng.

@@ -5,11 +5,11 @@
     "type": "L-Z",
     "evidence": {
       "median_base_car": -1.627,
-      "n_car": 141,
+      "n_car": 137,
       "ref_car": -1.74,
       "ref_delta_car": 0.113,
       "median_base_ground_car": 0.068,
-      "n_ground_car": 131,
+      "n_ground_car": 127,
       "median_base_cyclist": -1.183,
       "n_cyclist": 69,
       "ref_cyclist": -1.56,
@@ -34,16 +34,16 @@
     "flag": true,
     "type": "L-SIZE",
     "evidence": {
-      "n_car": 141,
-      "table43_ratio_car": 0.574,
+      "n_car": 137,
+      "table43_ratio_car": 0.584,
       "median_size_car": {
-        "l": 4.038,
-        "w": 1.728,
-        "h": 1.488
+        "l": 4.051,
+        "w": 1.732,
+        "h": 1.489
       },
       "car_deviation": {
-        "l": 0.086,
-        "w": 0.04,
+        "l": 0.083,
+        "w": 0.038,
         "h": 0.04
       },
       "n_cyclist": 69,
@@ -72,12 +72,12 @@
     "flag": true,
     "type": "L-XY",
     "evidence": {
-      "n_car": 129,
-      "skipped_car": 12,
-      "median_dx_car": -0.205,
+      "n_car": 126,
+      "skipped_car": 11,
+      "median_dx_car": -0.201,
       "median_dy_car": 0.067,
-      "median_distance_car": 0.901,
-      "n_truck": 0,
+      "median_distance_car": 0.909,
+      "n_truck": 1,
       "skipped_truck": 0,
       "n_bus": 0,
       "skipped_bus": 0,
@@ -123,12 +123,12 @@
         "w": 0.015,
         "h": 0.006
       },
-      "n_truck": 8,
+      "n_truck": 7,
       "table43_ratio_truck": 1.0,
       "median_size_truck": {
-        "l": 4.811,
-        "w": 1.929,
-        "h": 1.957
+        "l": 4.682,
+        "w": 1.927,
+        "h": 1.675
       },
       "n_cyclist": 30,
       "table43_ratio_cyclist": 0.533,
@@ -161,11 +161,11 @@
       "median_dx_car": -0.461,
       "median_dy_car": -0.06,
       "median_distance_car": 1.234,
-      "n_truck": 8,
+      "n_truck": 7,
       "skipped_truck": 0,
-      "median_dx_truck": -0.005,
-      "median_dy_truck": 0.233,
-      "median_distance_truck": 0.755,
+      "median_dx_truck": 0.21,
+      "median_dy_truck": 0.158,
+      "median_distance_truck": 0.776,
       "n_bus": 2,
       "skipped_bus": 0,
       "n_cyclist": 30,

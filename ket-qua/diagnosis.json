@@ -4,18 +4,18 @@
     "lo1": {
       "flag": false,
       "type": "L-NONE",
-      "final_file": "",
+      "final_file": "lo1_fixed.json",
       "verdict": "Rework",
       "root_cause": "model",
-      "evidence": "Không xác nhận lỗi hình học cả lô (Car đáy−đất +0,068 m, p9/p40 khớp cụm điểm không lệch L-XY); nhưng QC 10/220 box phát hiện 8/10 (80,0%) box ma E6 nặng do model sinh trên bụi cây, tán cây và xe thu (s01f29 p18)."
+      "evidence": "Không có lỗi hình học cả lô (Car đáy−đất +0,068 m; L-SIZE 0,584 và L-XY/L-YAW chỉ là cảnh báo nhầm toàn model như script_note). T4: P2 mở 10 box trong CVAT, xóa 4 box chắc chắn là ma (s01f29 p4 0 điểm; p18/s01f59 p40/s03f21 p1 nằm trên xe thu, d≤1,8 m) và thêm 1 Truck thật 1170 điểm; giữ 13 box nghi thật để tránh xóa nhầm; không sửa yaw của bất kỳ box nào (9 Cyclist bị gắn cờ L-YAW > 135° là cảnh báo nhầm toàn model). QC 11 box còn 7/11 (63,6%) E6 nặng trên bụi cây/tán cây → Rework (model)."
     },
     "lo2": {
       "flag": false,
       "type": "L-NONE",
-      "final_file": "",
+      "final_file": "lo2_fixed.json",
       "verdict": "Release",
       "root_cause": "",
-      "evidence": "Nhãn thủ công (không có pp_id), 5 class đạt Bảng 4.3 (trừ Cyclist hơi thấp 1,48 m và Car rộng nhẹ trong ±15%); QC 9/155 box đạt 8/9 OK, chỉ 1/9 E6 nặng (s04f12 p12 hàng rào tôn, 11,1% <= 30%)."
+      "evidence": "Nhãn thủ công (không có pp_id), 5 class đạt Bảng 4.3 (Cyclist hơi thấp 1,48 m, Car rộng nhẹ trong ±15%). T4: xóa 1 box Truck sai tại s04f12 p12 (P4 QC cam07 chỉ thấy hàng rào tôn xanh, 148 điểm, gdiff −1,03 m) bằng fix_lot.py --drop, giữ nguyên 144 box còn lại. QC 8/8 OK → Release."
     },
     "lo3": {
       "flag": false,

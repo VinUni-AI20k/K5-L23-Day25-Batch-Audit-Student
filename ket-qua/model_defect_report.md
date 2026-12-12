@@ -1,6 +1,6 @@
 # Báo cáo lỗi model · Nhóm XBach
 
-Phạm vi: lo3 (lô vòng 2 của P3). Các lô khác do người giữ lô viết.
+Phạm vi: lo3 (lô vòng 2 của P3) và lo1 (P2 bổ sung ở mục 6). Các lô khác do người giữ lô viết.
 
 ## 1. Tóm tắt
 
@@ -44,3 +44,23 @@ Nguồn: `ket-qua/prelabel_report.md` (frame T1 `s04f05` của Day 24, do ngư�
 - 3 Car ít điểm và 6 box ở vị trí xe thu chưa mở nên chưa kết luận là box ma.
 - 6 xe đạp bị gắn cờ hướng còn lại chưa mở.
 - Chưa sửa lô nên chưa có xác minh sau sửa.
+
+## 6. Bổ sung lo1 (P2, 10 box mở ở Vòng 2)
+
+Lo1 có 137 box Car sau sửa (141 trước sửa), 69 Cyclist, 9 Pedestrian. Bảng dưới đếm box lỗi **đã xác nhận trong 10 box P2 mở trên CVAT** và 8 box chỉ đối chiếu cụm điểm (ghi rõ ở cột nguồn); khoảng cách là `hypot(x, y)` tới gốc LiDAR.
+
+| Batch | Class / mã | < 15 m | 15–30 m | 30–50 m | Nguồn số |
+|---|---|---:|---:|---:|---|
+| lo1 | Car `E6` nặng, đã xóa | 3 (`p18` 1,8 m; `s01f59 p40` 0,5 m; `s03f21 p1` 0,9 m) | 1 (`s01f29 p4` 28,9 m) | 0 | audit_log.csv |
+| lo1 | Car `E6` chính, nghi ma, giữ lại (8 box chỉ đối chiếu điểm, 1 box mở CVAT) | 0 | 4 (`p27` 18,7; `s01f59 p23` 18,3; `s01f59 p41` 20,7; `s03f21 p12` 29,1) | 5 (`p6` 42,2; `p29` 48,0; `p35` 34,5; `s01f59 p7` 34,8; `s03f21 p27` 41,7) | audit_log.csv |
+| lo1 | Truck `E5` thiếu box, đã thêm | 0 | 1 (`s01f29`, 17,6 m, 1170 điểm) | 0 | audit_log.csv |
+| lo1 | Cyclist / Pedestrian đã xác nhận | 0 | 0 | 0 | audit_log.csv |
+| lo1 | tổng box Car / Cyclist / Pedestrian | 26 / 9 / 1 | 54 / 35 / 3 | 57 / 25 / 5 | `lo1_fixed.json` |
+
+Đối chiếu hai điểm yếu Day 24 (`ket-qua/prelabel_report.md`, frame `s04f05`):
+
+1. **Box ma đặt trên xe thu:** Day 24 có `p15` cách gốc 0,5 m; lo1 lặp lại ở 4 box (`s01f29 p4/p18`, `s01f59 p40`, `s03f21 p1`) — đúng kiểu lỗi model, không phải lỗi người gán.
+2. **Box ít điểm ở xa / độ tin cậy thấp:** Day 24 có `p16, p17`; lo1 có 9 box Car 6–75 điểm ở 18–48 m (`E6` chính). Model vẫn sinh box ở nơi không có vật và `score` không đáng tin.
+3. **Khác Day 24:** lo1 còn thiếu hẳn một `Truck` thật 1170 điểm (`E5`) — lỗi bỏ sót vật lớn, chưa thấy ở frame T1.
+
+**Chưa xem:** 8 box `E6` chính của lo1 mới chỉ đối chiếu số đo (điểm, đáy−đất, khoảng cách), chưa mở lại trên camera; trong 13 box giữ lại, 4 box đã xác nhận là vật thật và 9 box còn nghi. Không sửa `yaw` của 9 Cyclist bị gắn cờ `L-YAW` lệch > 135° vì đây là cảnh báo nhầm toàn model.

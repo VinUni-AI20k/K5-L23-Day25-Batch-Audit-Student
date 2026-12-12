@@ -6,3 +6,6 @@ lo6,box (sửa tay trong CVAT),Car+Cyclist,dyaw,≈180°,E1: box ngược hướ
 lo6,box (sửa tay trong CVAT),Car,dx/dy,dời tâm sang đúng vật,E7: tâm box lệch khỏi vật,3,"tâm lệch > 0,3 m",tâm trên vật,đạt
 lo6,box (sửa tay trong CVAT),Car,label,Car → Cyclist,E4: sai class,1,Car,Cyclist,đạt
 lo6,box (sửa tay trong CVAT),Bus+Car+Cyclist+Pedestrian,add,12 box,E5: vật có thật chưa có box,12,70 box,82 box,đạt
+lo1,box (xoa 4 box chac chan la ma),Car,drop,"s01f29:p4, s01f29:p18, s01f59:p40, s03f21:p1","E6: p4 0 diem; p18/p40/s03f21 p1 nam tren xe thu (203/603/432 diem, d<=1.8 m)",4,220 box,216 box,QC con 7/11 E6 nang tren bui cay/tan cay -> Rework
+lo1,box (them trong CVAT),Truck,add,s01f29 (cuoi frame),"E5: Truck that 1170 diem, khong trung box nao",1,216 box,217 box,Truck 6.07x2.57x2.61 m trong Bang 4.3; batch_report_sau_sua.json
+lo2,box (script fix_lot.py --drop),Truck,drop,s04f12:p12,"E6: P4 QC cam07 khong co xe tai; khoanh nham hang rao ton xanh (148 diem, gdiff -1.03 m)",1,145 box,144 box,QC 8/8 OK -> Release

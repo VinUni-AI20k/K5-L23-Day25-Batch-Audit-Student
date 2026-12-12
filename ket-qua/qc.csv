@@ -1,23 +1,23 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p18,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,pp_id 960; d=1.8m sat goc LiDAR (NO_CAM); 203 diem phan xa xe thu; box ma tren xe thu
-lo1,s03f49,p6,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,pp_id 844; cam05 khong co o to; box ma dat len hang rao bui cay ven duong (68 diem)
-lo1,s03f49,p9,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,OK,,pp_id 805; xe that chay phia truoc p1 tren cam01; bi p1 che phan duoi nen LiDAR chi cham noc; gdiff=-0.06m
-lo1,s03f49,p26,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,pp_id 444; cam05 cho thay box khoanh nham dai bui cay ven duong (229 diem tan la)
-lo1,s03f49,p27,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,pp_id 776; cam08 khoanh nham hang cay sau rao chan (187 diem; lo lung gdiff=+0.74m)
-lo1,s03f49,p40,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,OK,,pp_id 153; sedan do sam that tren cam01; 202 diem om gon than xe; gdiff=-0.08m
-lo1,s05f39,p30,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,pp_id 531; cam06 khoanh nham bui cay do xanh ven duong (30 diem; gdiff=+0.53m)
-lo1,s05f39,p36,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,pp_id 576; cam09 lo lung tren tan cay cao ven duong (27 diem; gdiff=+1.06m)
-lo1,s05f39,p40,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,pp_id 412; cam09 khoanh nham bui cay dai phan cach (68 diem; gdiff=+0.53m)
-lo1,s05f39,p42,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,pp_id 42; cam06 khoanh nham hang cay via he (82 diem; gdiff=-0.63m)
-lo2,s01f05,p19,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,khong pp_id; nguoi di bo that tren cam05 (d=37.5m; 20 diem; gdiff=0.00m)
-lo2,s01f44,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,khong pp_id; nguoi di xe dap that tren cam01 (d=23.7m; 43 diem; gdiff=-0.09m)
-lo2,s02f22,p15,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,khong pp_id; sedan bac that phia truoc SUV trang tren cam09 (49 diem chu L dung cum xe; w=1.59m trong +-15%)
-lo2,s04f12,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,khong pp_id; o to that tren cam01 (d=41.5m; 47 diem; gdiff=-0.01m)
-lo2,s04f12,p12,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,E6,nang,khong pp_id; cam07 khong co xe tai; khoanh nham hang rao ton xanh cong truong (148 diem; gdiff=-1.03m)
-lo2,s04f12,p15,Bus,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,khong pp_id; xe buyt that tren cam05 (339 diem; 12.36x2.94x3.04m; gdiff=+0.12m)
-lo2,s04f12,p19,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,khong pp_id; xe van trang that tren cam06 (1810 diem; 4.91x2.37x2.00m trong muc noi +-15%; gdiff=+0.10m)
-lo2,s05f28,p23,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,khong pp_id; nguoi di bo that tren via he cam08 o 46.2m (3 diem do xa; script bao E6 nham)
-lo2,s05f28,p25,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,khong pp_id; o to toi mau that tren cam09 (302 diem; 4.52x2.36x1.80m trong muc noi +-15%)
+lo1,s01f29,p10,Car,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P2,OK,,"pp_id 518; P2 xac minh sau sua: 343 diem trong box, day -0,50 m, khong trung box nao; giu lai (vat that)"
+lo1,s01f59,p31,Car,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P2,OK,,"pp_id 615; P2 xac minh sau sua: 383 diem trong box, day +0,72 m, khong trung box nao; giu lai (vat that)"
+lo1,s03f49,p6,Car,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P4,E6,nang,pp_id 844; cam05 khong co o to; box ma dat len hang rao bui cay ven duong (68 diem)
+lo1,s03f49,p9,Car,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P4,OK,,pp_id 805; xe that chay phia truoc p1 tren cam01; bi p1 che phan duoi nen LiDAR chi cham noc; gdiff=-0.06m
+lo1,s03f49,p26,Car,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P4,E6,nang,pp_id 444; cam05 cho thay box khoanh nham dai bui cay ven duong (229 diem tan la)
+lo1,s03f49,p27,Car,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P4,E6,nang,pp_id 776; cam08 khoanh nham hang cay sau rao chan (187 diem; lo lung gdiff=+0.74m)
+lo1,s03f49,p40,Car,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P4,OK,,pp_id 153; sedan do sam that tren cam01; 202 diem om gon than xe; gdiff=-0.08m
+lo1,s05f39,p30,Cyclist,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P4,E6,nang,pp_id 531; cam06 khoanh nham bui cay do xanh ven duong (30 diem; gdiff=+0.53m)
+lo1,s05f39,p36,Cyclist,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P4,E6,nang,pp_id 576; cam09 lo lung tren tan cay cao ven duong (27 diem; gdiff=+1.06m)
+lo1,s05f39,p40,Cyclist,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P4,E6,nang,pp_id 412; cam09 khoanh nham bui cay dai phan cach (68 diem; gdiff=+0.53m)
+lo1,s05f39,p42,Car,4313412f26366c04e0c8f14c91fea859deef71c72d0ef7d78d7b920de0702d04,P4,E6,nang,pp_id 42; cam06 khoanh nham hang cay via he (82 diem; gdiff=-0.63m)
+lo2,s01f05,p19,Pedestrian,bd627d62fd68e3932058dd34ee53b9dece5481185917b5f31d54cc9fd495ac7b,P4,OK,,khong pp_id; nguoi di bo that tren cam05 (d=37.5m; 20 diem; gdiff=0.00m)
+lo2,s01f44,p3,Cyclist,bd627d62fd68e3932058dd34ee53b9dece5481185917b5f31d54cc9fd495ac7b,P4,OK,,khong pp_id; nguoi di xe dap that tren cam01 (d=23.7m; 43 diem; gdiff=-0.09m)
+lo2,s02f22,p15,Car,bd627d62fd68e3932058dd34ee53b9dece5481185917b5f31d54cc9fd495ac7b,P4,OK,,khong pp_id; sedan bac that phia truoc SUV trang tren cam09 (49 diem chu L dung cum xe; w=1.59m trong +-15%)
+lo2,s04f12,p2,Car,bd627d62fd68e3932058dd34ee53b9dece5481185917b5f31d54cc9fd495ac7b,P4,OK,,khong pp_id; o to that tren cam01 (d=41.5m; 47 diem; gdiff=-0.01m)
+lo2,s04f12,p14,Bus,bd627d62fd68e3932058dd34ee53b9dece5481185917b5f31d54cc9fd495ac7b,P4,OK,,khong pp_id; xe buyt that tren cam05 (339 diem; 12.36x2.94x3.04m; gdiff=+0.12m)
+lo2,s04f12,p18,Car,bd627d62fd68e3932058dd34ee53b9dece5481185917b5f31d54cc9fd495ac7b,P4,OK,,khong pp_id; xe van trang that tren cam06 (1810 diem; 4.91x2.37x2.00m trong muc noi +-15%; gdiff=+0.10m)
+lo2,s05f28,p23,Pedestrian,bd627d62fd68e3932058dd34ee53b9dece5481185917b5f31d54cc9fd495ac7b,P4,OK,,khong pp_id; nguoi di bo that tren via he cam08 o 46.2m (3 diem do xa; script bao E6 nham)
+lo2,s05f28,p25,Car,bd627d62fd68e3932058dd34ee53b9dece5481185917b5f31d54cc9fd495ac7b,P4,OK,,khong pp_id; o to toi mau that tren cam09 (302 diem; 4.52x2.36x1.80m trong muc noi +-15%)
 lo3,s01f33,p10,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,pp_id 809; cam05 khoanh nham bui cay do ven duong (87 diem; gdiff=+0.53m)
 lo3,s03f14,p4,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,pp_id 355; cam01 khong co o to; khoanh nham cot den va xe may do gan bon hoa (6 diem; gdiff=+0.63m)
 lo3,s03f45,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,pp_id 726; score 0.253; cam01/cam06 khoanh vao bui cay xanh ven duong (2 diem)
