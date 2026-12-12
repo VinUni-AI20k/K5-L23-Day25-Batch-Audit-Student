@@ -108,23 +108,256 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+
+# ---- Lot rules: 4 hypotheses in ket-qua/audit_plan.md ----
+
+MIN_CLASS_N = 5
+
+# H1: base height
+Z_THRESHOLD = 0.20
+GROUND_THRESHOLD = 0.20
+
+# H2: size
+SIZE_RATIO_MIN = 0.85
+CAR_TYPICAL = {"l": 4.42, "w": 1.80, "h": 1.55}
+CAR_DEVIATION_MAX = 0.10
+
+# H3: XY
+XY_DISTANCE_THRESHOLD = 0.25
+XY_AXIS_THRESHOLD = 0.20
+MIN_POINTS = 5
+
+# H4: yaw
+YAW_THRESHOLD_DEG = 135.0
+YAW_RATIO_THRESHOLD = 0.25
+CAR_RADIUS = 8.0
+
+
+def circular_yaw_diff(a, b):
+    """Smallest angular difference, in radians."""
+    return abs((a - b + math.pi) % (2 * math.pi) - math.pi)
+
+
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
-    evidence, flag = {}, False
+    """
+    H1 - L-Z:
+    Flag if median base differs from reference > 0.20 m,
+    or median base-ground differs from ground > 0.20 m.
+    """
+    evidence = {}
+    flagged = []
+
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+        group = [b for b in lot if b["label"] == cls]
+
+        if len(group) < MIN_CLASS_N:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
-            flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
-    return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
+
+        median_base = statistics.median(base(b) for b in group)
+        ref_delta = abs(median_base - ref)
+
+        evidence[f"median_base_{cls.lower()}"] = round(median_base, 3)
+        evidence[f"n_{cls.lower()}"] = len(group)
+        evidence[f"ref_{cls.lower()}"] = ref
+        evidence[f"ref_delta_{cls.lower()}"] = round(ref_delta, 3)
+
+        ground_deltas = []
+        for b in group:
+            ground = ctx.ground_z(b)
+            if ground is not None:
+                ground_deltas.append(base(b) - ground)
+
+        ground_bad = False
+        if len(ground_deltas) >= MIN_CLASS_N:
+            median_ground_delta = statistics.median(ground_deltas)
+            evidence[f"median_base_ground_{cls.lower()}"] = round(
+                median_ground_delta, 3
+            )
+            evidence[f"n_ground_{cls.lower()}"] = len(ground_deltas)
+            ground_bad = abs(median_ground_delta) > GROUND_THRESHOLD
+
+        if ref_delta > Z_THRESHOLD or ground_bad:
+            flagged.append(cls)
+
+    evidence["flagged_classes"] = flagged
+    flag = bool(flagged)
+
+    return {
+        "flag": flag,
+        "type": "L-Z" if flag else "L-NONE",
+        "evidence": evidence,
+    }
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """
+    H2 - L-SIZE:
+    Flag if Table 4.3 compliance < 85% for a class,
+    or median Car dimensions deviate > 10% from typical size.
+    """
+    evidence = {}
+    flagged = []
+
+    for cls, bounds in SIZES.items():
+        group = [b for b in lot if b["label"] == cls]
+
+        if len(group) < MIN_CLASS_N:
+            continue
+
+        inside = sum(
+            all(low <= b[k] <= high
+                for k, (low, high) in zip("lwh", bounds))
+            for b in group
+        )
+        ratio = inside / len(group)
+
+        medians = {
+            k: statistics.median(b[k] for b in group)
+            for k in "lwh"
+        }
+
+        evidence[f"n_{cls.lower()}"] = len(group)
+        evidence[f"table43_ratio_{cls.lower()}"] = round(ratio, 3)
+        evidence[f"median_size_{cls.lower()}"] = {
+            k: round(v, 3) for k, v in medians.items()
+        }
+
+        if ratio < SIZE_RATIO_MIN:
+            flagged.append(cls)
+
+        if cls == "Car":
+            deviations = {
+                k: abs(medians[k] - CAR_TYPICAL[k]) / CAR_TYPICAL[k]
+                for k in "lwh"
+            }
+            evidence["car_deviation"] = {
+                k: round(v, 3) for k, v in deviations.items()
+            }
+
+            if any(v > CAR_DEVIATION_MAX for v in deviations.values()):
+                if "Car" not in flagged:
+                    flagged.append("Car")
+
+    evidence["flagged_classes"] = flagged
+    flag = bool(flagged)
+
+    return {
+        "flag": flag,
+        "type": "L-SIZE" if flag else "L-NONE",
+        "evidence": evidence,
+    }
+
+
+def batch_rule_xy(lot, ctx):
+    """H3 - L-XY: kiểm tra độ lệch tâm box theo từng class."""
+    evidence = {}
+    flagged = []
+
+    for cls in ("Car", "Truck", "Bus", "Cyclist"):
+        group = [b for b in lot if b["label"] == cls]
+        dx_values, dy_values, distances = [], [], []
+        skipped = 0
+
+        for b in group:
+            points = ctx.points_in(b)
+            if len(points) < MIN_POINTS:
+                skipped += 1
+                continue
+
+            dx = float(np.mean(points[:, 0]) - b["x"])
+            dy = float(np.mean(points[:, 1]) - b["y"])
+
+            dx_values.append(dx)
+            dy_values.append(dy)
+            distances.append(math.hypot(dx, dy))
+
+        key = cls.lower()
+        evidence[f"n_{key}"] = len(distances)
+        evidence[f"skipped_{key}"] = skipped
+
+        if len(distances) < MIN_CLASS_N:
+            continue
+
+        median_dx = statistics.median(dx_values)
+        median_dy = statistics.median(dy_values)
+        median_distance = statistics.median(distances)
+
+        evidence[f"median_dx_{key}"] = round(median_dx, 3)
+        evidence[f"median_dy_{key}"] = round(median_dy, 3)
+        evidence[f"median_distance_{key}"] = round(median_distance, 3)
+
+        if (
+            median_distance > XY_DISTANCE_THRESHOLD
+            or abs(median_dx) > XY_AXIS_THRESHOLD
+            or abs(median_dy) > XY_AXIS_THRESHOLD
+        ):
+            flagged.append(cls)
+
+    evidence["flagged_classes"] = flagged
+    flag = bool(flagged)
+
+    return {
+        "flag": flag,
+        "type": "L-XY" if flag else "L-NONE",
+        "evidence": evidence,
+    }
+
+def batch_rule_yaw(lot, ctx):
+    """
+    H4 - L-YAW:
+    Flag if >25% Cyclists differ >135 degrees from
+    their nearest Car within 8 metres.
+    """
+    cyclists = [b for b in lot if b["label"] == "Cyclist"]
+
+    compared = 0
+    reversed_count = 0
+
+    for cyclist in cyclists:
+        cars = [
+            other
+            for other in ctx.neighbors(cyclist, CAR_RADIUS)
+            if other["label"] == "Car"
+        ]
+
+        if not cars:
+            continue
+
+        nearest_car = min(
+            cars,
+            key=lambda car: math.hypot(
+                car["x"] - cyclist["x"],
+                car["y"] - cyclist["y"],
+            ),
+        )
+
+        compared += 1
+
+        delta = math.degrees(
+            circular_yaw_diff(cyclist["yaw"], nearest_car["yaw"])
+        )
+
+        if delta > YAW_THRESHOLD_DEG:
+            reversed_count += 1
+
+    ratio = reversed_count / compared if compared else 0.0
+
+    evidence = {
+        "n_cyclist_total": len(cyclists),
+        "n_compared": compared,
+        "n_yaw_over_135": reversed_count,
+        "yaw_over_135_ratio": round(ratio, 3),
+        "car_radius_m": CAR_RADIUS,
+    }
+
+    flag = compared >= 3 and ratio > YAW_RATIO_THRESHOLD
+
+    return {
+        "flag": flag,
+        "type": "L-YAW" if flag else "L-NONE",
+        "evidence": evidence,
+    }
+
 
 
 def read_lot(path):

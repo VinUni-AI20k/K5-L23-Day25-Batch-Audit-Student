@@ -1,0 +1,11 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo4,lot (fix_lot.py --keep-base),Car,scale_l/w/h,1.15,"L-SIZE: trung vị Car 3,54×1,49×1,27 m nhỏ hơn chuẩn ~18% và 0/135 box đạt Bảng 4.3 (xác nhận qua 3 box V2)",135,"0/135 Bảng 4.3 (87/135 nới ±15%); trung vị 3,54×1,49×1,27 m; đáy−đất +0,091 m","61/135 Bảng 4.3 (134/135 nới ±15%); trung vị 4,07×1,71×1,47 m; đáy−đất +0,092 m",đạt Vòng 3 (P5)
+lo6,box (sửa tay trong CVAT),Car+Cyclist+Pedestrian,dz,"-0,59 … -0,22 (trung vị -0,45)","L-Z: box nổi trên mặt đường; lo6 Car đáy−đất cao hơn các lô khác (+0,05 … +0,14)",30,"Car đáy−đất +0,52 m (n=117); Cyclist +0,55 m (n=56)","Car +0,35 m (n=53); Cyclist +0,20 m (n=14)",QC thấy 4/8 box vẫn nổi E2 (Rework)
+lo6,box (sửa tay trong CVAT),Car+Cyclist+Pedestrian,drop,122 box,"E6: box không có vật thuộc class cần gán (box ma, cây, cột…), đã xem từng box",122,192 box,70 box,QC còn 1 box ma (s04f47 p8)
+lo6,box (sửa tay trong CVAT),Car+Cyclist,dyaw,≈180°,E1: box ngược hướng,8,ngược hướng,đúng hướng,đạt
+lo6,box (sửa tay trong CVAT),Car,dx/dy,dời tâm sang đúng vật,E7: tâm box lệch khỏi vật,3,"tâm lệch > 0,3 m",tâm trên vật,đạt
+lo6,box (sửa tay trong CVAT),Car,label,Car → Cyclist,E4: sai class,1,Car,Cyclist,đạt
+lo6,box (sửa tay trong CVAT),Bus+Car+Cyclist+Pedestrian,add,12 box,E5: vật có thật chưa có box,12,70 box,82 box,đạt
+lo1,box (xoa 4 box chac chan la ma),Car,drop,"s01f29:p4, s01f29:p18, s01f59:p40, s03f21:p1","E6: p4 0 diem; p18/p40/s03f21 p1 nam tren xe thu (203/603/432 diem, d<=1.8 m)",4,220 box,216 box,QC con 7/11 E6 nang tren bui cay/tan cay -> Rework
+lo1,box (them trong CVAT),Truck,add,s01f29 (cuoi frame),"E5: Truck that 1170 diem, khong trung box nao",1,216 box,217 box,Truck 6.07x2.57x2.61 m trong Bang 4.3; batch_report_sau_sua.json
+lo2,box (script fix_lot.py --drop),Truck,drop,s04f12:p12,"E6: P4 QC cam07 khong co xe tai; khoanh nham hang rao ton xanh (148 diem, gdiff -1.03 m)",1,145 box,144 box,QC 8/8 OK -> Release
