@@ -61,6 +61,10 @@ Tạm tính 0 ở T1 vì frame đối chiếu dự kiến lấy từ Day 24. Ki�
 - Sửa theo tham số đo được, ghi phạm vi và chỉ số trước/sau vào `fix_log.csv`. Giữ bản sửa khi chỉ số cải thiện và còn khớp với point cloud hoặc ảnh ở ít nhất 2 box khác. Nếu chỉ số xấu đi, hoàn tác bản thử rồi xét lại lô.
 - Dừng mở thêm khi đã đủ căn cứ cho quyết định hoặc đạt trần 40 lượt, đồng thời ghi lại điểm còn bất định.
 
-## 5. Thay đổi sau khóa (ghi giờ và lý do)
+## 5. Thay đổi/điều chỉnh tiêu chí (ghi giờ và lý do)
 
--
+### Rà soát hồ sơ trước khi khóa · 12/12/2026
+
+- **Không ghi lùi giờ hoặc xác nhận đã push trước hạn từ timestamp commit.** Git lưu commit `35602f4` lúc 12:29:18 ngày 11/12/2026, nhưng mốc này không chứng minh thời điểm push lên GitHub. Nhờ Coach xác nhận lịch sử push nếu tiêu chí chấm yêu cầu.
+- Khi đối chiếu `src/batch_checks.py` với H1–H4 đã đăng ký, phát hiện code dùng một số ngưỡng khác và chưa so sánh liên lô (chi tiết ở `plan.md`, mục 4 và `script_note.md`). **Chưa đổi ngưỡng trong lần rà soát này** vì cần thống nhất với P3 và tránh điều chỉnh hồi cứu để giữ bốn kết quả đã biết. Tới trước khóa, nhóm phải chọn: khôi phục đúng phép kiểm đã đăng ký rồi chạy lại; hoặc ghi nhận thay đổi tiêu chí có thời điểm/lý do và đánh giá lại sáu lô. Các con số hiện tại chỉ là kết quả theo code đã nhận.
+- Bản nộp hiện là nộp tạm trên nhánh `2A202603056`; chưa tạo tag khóa. Sau phản biện, mọi thay đổi phán quyết phải theo `verdict_revised.json` và nêu số liệu giải thích.

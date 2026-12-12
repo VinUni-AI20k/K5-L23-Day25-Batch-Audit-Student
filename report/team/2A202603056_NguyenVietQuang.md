@@ -1,7 +1,7 @@
 # Báo cáo cá nhân Day 25 — Nguyễn Viết Quang
 
 - MSSV 2A202603056, nhóm T12, vai P1.
-- Bản nộp tạm ngày 11/12/2026. Những phần quan sát cá nhân còn thiếu được ghi rõ để bổ sung.
+- Bản nộp tạm ngày 11/12/2026; rà soát theo rubric ngày 12/12/2026. Những phần quan sát cá nhân còn thiếu được ghi rõ để bổ sung.
 
 ## Phần việc đã thực hiện trong phiên rà soát
 
@@ -29,6 +29,12 @@ Bản code nộp tạm bổ sung lại số đo `median_base_<class>` vào evide
 Tôi cần phân biệt số liệu tái lập, nhật ký đã nhận và việc trực tiếp mở box. Chưa xác nhận đủ 23 mẫu QC được giao lo1/lo2 trong phiên này. Code hiện khác ngưỡng audit plan và còn thiếu phép so liên lô theo giả thuyết gốc.
 
 Sau khi thử xóa box ít điểm, tôi thấy cần đối chiếu vật thật và che khuất trước khi chấp nhận bản sửa. Số điểm thấp hoặc score thấp cần được xem cùng camera/point cloud. Phần tự đối chiếu đáp án và phản biện sẽ bổ sung khi có thông tin từ Coach.
+
+## Đối chiếu với Day 24 của tôi
+
+Trong báo cáo T12 Day 24 (`lab24/K5-L2-DAY24-T12-CuboidChain/ket-qua/member_report_v0.md`, `member_report_v1.md`), phần L1 của tôi có `24` lỗi trên `82` box ở vòng 1; `11/24` là lỗi thuộc tính che khuất `E8`, `7/24` là `E2`. Sau vòng 2 còn `2` lỗi trên `80` box, tức `0,25` lỗi/10 box so với `2,93` ở vòng 1. Bài học áp dụng cho Day 25 là phải dùng camera để phân biệt vật bị che với box ma, và kiểm đáy bằng view cạnh sau khi sửa cao độ.
+
+Liên hệ Day 25: `lo6` có `Car med_dz +0,518 m` và `Cyclist +0,555 m`, sau dịch `dz=-0,45 m` còn `+0,068 m` và `+0,105 m`; số liệu này ủng hộ phép sửa nhưng chưa thay cho xác nhận mẫu. Tương tự, 30 cờ E6 sau sửa là các trường hợp cần xem, không đồng nghĩa 30 box ma. Tôi chưa hoàn tất phần quan sát độc lập và chưa có kết quả chất vấn của Coach; không ghi những việc đó như đã làm.
 
 ## Ba câu exit ticket
 
