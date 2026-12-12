@@ -7,7 +7,7 @@
       "final_file": "lo1_fixed.json",
       "verdict": "Rework",
       "root_cause": "model",
-      "evidence": "Không có lỗi hình học cả lô (Car đáy−đất +0,068 m; L-SIZE 0,584 và L-XY/L-YAW chỉ là cảnh báo nhầm toàn model như script_note). T4: P2 mở 10 box trong CVAT, xóa 4 box chắc chắn là ma (s01f29 p4 0 điểm; p18/s01f59 p40/s03f21 p1 nằm trên xe thu, d≤1,8 m) và thêm 1 Truck thật 1170 điểm; giữ 13 box nghi thật để tránh xóa nhầm; không sửa yaw của bất kỳ box nào (9 Cyclist bị gắn cờ L-YAW > 135° là cảnh báo nhầm toàn model). QC 11 box còn 7/11 (63,6%) E6 nặng trên bụi cây/tán cây → Rework (model)."
+      "evidence": "Không có lỗi hình học cả lô (Car đáy−đất +0,068 m; L-SIZE 0,584 và L-XY/L-YAW chỉ là cảnh báo nhầm toàn model như script_note). T4: P2 mở 10 box trong CVAT: xóa 4 box chắc chắn là ma (s01f29 p4 0 điểm; p18/s01f59 p40/s03f21 p1 nằm trên xe thu, d≤1,8 m), thêm 1 Truck thật 1170 điểm, xác minh 4 box là vật thật (pp_id 670, 518, 870, 615) và mở kiểm tra 1 box nghi (pp_id 900, s01f29 p27); giữ lại 13 box (4 box xác minh thật, 9 box còn nghi) để tránh xóa nhầm; không sửa yaw của bất kỳ box nào (9 Cyclist bị gắn cờ L-YAW > 135° là cảnh báo nhầm toàn model). QC 11 box còn 7/11 (63,6%) E6 nặng trên bụi cây/tán cây → Rework (model)."
     },
     "lo2": {
       "flag": false,
